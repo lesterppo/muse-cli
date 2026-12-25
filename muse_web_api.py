@@ -28,7 +28,7 @@ CLI:
   muse_web_api.py health | pending | upcoming | activity [--limit N] | memory
   muse_web_api.py list [--limit N]
   muse_web_api.py read CID [--limit N]
-  muse_web_api.py chat "prompt" [--cid ID] [--no-wait] [-t TIMEOUT] [-o FILE]
+  muse_web_api.py chat "prompt" [--cid ID] [--no-wait] [-t TIMEOUT] [--settle-seconds S] [-o FILE]
   muse_web_api.py chats [--create TITLE | --rename ID TITLE | --delete ID --yes]
   muse_web_api.py gateway-call SERVICE METHOD PATH [--query k=v] [--body JSON|@file] [--yes]
   muse_web_api.py actions [--search TEXT] [--method GET] [--class AUTH]
@@ -43,7 +43,8 @@ Exit codes (machine-readable; JSON error object on stdout):
   0 ok · 10 auth-expired · 11 challenge-required · 12 unusual-activity
   13 bot-blocked · 14 rate-limited · 15 forbidden · 16 not-found
   17 network · 18 needs-yes · 19 bad-arg/ambiguous/unknown · 20 no-auth
-  21 backend-unmapped · 22 egress-blocked · 23 vm-sleeping · 24 missing-dep
+  21 backend-unmapped · 22 egress-blocked · 23 vm-sleeping · 24 missing-dep ·
+  25 http-error (unmapped HTTP status; 400/405/409/422 = bad-arg, 5xx = network)
 """
 import argparse
 import base64
@@ -114,6 +115,7 @@ EXIT = {
     "egress-blocked": 22,
     "vm-sleeping": 23,
     "missing-dep": 24,
+    "http-error": 25,
 }
 SECRET_KEY = re.compile(
     r"(token|secret|cookie|password|passwd|authorization|csrf|datr|atod|"
@@ -158,7 +160,13 @@ def classify_http_error(status, text=""):
         return "rate-limited"
     if "checkpoint" in low or "two_factor" in low or "two-factor" in low:
         return "challenge-required"
-    return "http-%s" % status
+    if status in (400, 405, 409, 422):
+        return "bad-arg"
+    if status == 410:
+        return "not-found"
+    if status >= 500:
+        return "network"
+    return "http-error"
 
 
 def classify_wall(status, text=""):
@@ -315,10 +323,11 @@ def _load_crypto():
         from cryptography.hazmat.primitives.ciphers.aead import AESGCM
         return serialization, X25519PrivateKey, X25519PublicKey, AESGCM
     except ImportError as exc:
-        raise ApiError(
-            "missing-dep",
-            "Noise gateway commands require `cryptography` (pip install cryptography)",
-        ) from exc
+        hint = "Noise gateway commands require `cryptography` (pip install cryptography)"
+        if os.environ.get("PYTHONNOUSERSITE"):
+            hint += ("; PYTHONNOUSERSITE is set, so a user-site install is "
+                     "invisible — unset it or install system-wide")
+        raise ApiError("missing-dep", hint) from exc
 
 
 def _hmac_sha256(key, data):
@@ -1145,7 +1154,7 @@ def _new_reply(prior, rows, prompt):
         return None
     text = "\n\n".join(m["text"] for m in assistants if m["text"].strip())
     is_card = any(m["presentation"] for m in assistants)
-    return text, is_card
+    return text, is_card, len(assistants)
 
 
 def _chat_rows(data):
@@ -1293,10 +1302,16 @@ class MuseGateway:
         text = b"".join(chunks).decode("utf-8", "replace")
         return {"ok": True, "path": "MEMORY.md", "bytes": len(text.encode("utf-8")), "text": text}
 
-    def chats(self):
+    def chats(self, limit=None):
+        if limit is not None and limit < 1:
+            raise ApiError("bad-arg", "limit must be >= 1")
         data = self._call_json(DAEMON, "GET", "/api/session/list")
         chats = map_chats(data)
-        return {"ok": True, "count": len(chats), "chats": chats}
+        total = len(chats)
+        if limit is not None:
+            chats = chats[:limit]
+        return {"ok": True, "count": len(chats), "total": total,
+                "limit": limit, "chats": chats}
 
     def chat_create(self, title=None):
         created = self._call_json(DAEMON, "POST", "/api/chats/start", body={})
@@ -1336,10 +1351,47 @@ class MuseGateway:
         msgs = map_messages(data)
         return {"ok": True, "count": len(msgs), "messages": msgs}
 
-    def chat_send(self, prompt, session_id=None, wait=True, timeout=120, sleep=None):
+    def session_status(self, session_id=None):
+        """Turn status for a chat: "running" while its agent turn is in
+        flight, "completed" after (live-verified 2026-12-26). Returns None
+        when the status route is unavailable, so callers can fall back to
+        reply-stability settling. Health active_turn_count does NOT reflect
+        side-chat turns and must not be used for this."""
+        sid = session_id
+        if sid in (None, "", "main"):
+            try:
+                rows = _chat_rows(self._call_json(DAEMON, "GET", "/api/session/list"))
+            except ApiError:
+                return None
+            primary = next((r for r in rows
+                            if r.get("is_primary") or r.get("kind") == "main"), None)
+            sid = _chat_id(primary) if primary is not None else None
+            if not sid:
+                return None
+        try:
+            data = self._call_json(DAEMON, "GET", "/api/session/list/" + sid)
+        except ApiError:
+            return None
+        status = data.get("status") if isinstance(data, dict) else None
+        return status if isinstance(status, str) and status else None
+
+    def chat_send(self, prompt, session_id=None, wait=True, timeout=120,
+                  sleep=None, settle_seconds=8.0, clock=None):
+        """Send a prompt and wait for the SETTLED reply.
+
+        Interim commentary is persisted as an assistant message while a
+        tool-using turn is still running, so returning on first assistant
+        text (the old behaviour) yields the interim, not the final reply.
+        Settled = a candidate reply exists AND the chat's session status
+        has left "running". When the status route is unavailable, settled
+        = candidate text unchanged for settle_seconds. settle_seconds=0
+        restores legacy first-text return. On timeout with a candidate
+        already present, returns it with settled=False instead of raising;
+        never resends."""
         sleep_fn = sleep or time.sleep
+        now_fn = clock or time.monotonic
         sid = None if session_id in (None, "", "main") else session_id
-        started = time.monotonic()
+        started = now_fn()
         prior = []
         if wait:
             prior = self.messages(limit=_SNAPSHOT_WINDOW, session_id=sid)["messages"]
@@ -1361,20 +1413,43 @@ class MuseGateway:
         if not wait:
             return out
         gap = 0.25
-        while time.monotonic() - started < timeout:
+        candidate = None        # (reply, is_card, assistant_count)
+        candidate_since = None  # clock time candidate text last changed
+        last_status = None
+        while now_fn() - started < timeout:
             rows = self.messages(limit=_POLL_WINDOW, session_id=sid)["messages"]
             ready = _new_reply(prior, rows, prompt)
             if ready:
-                reply, is_card = ready
-                out["reply"] = reply
-                out["presentation"] = is_card
-                out["elapsed_ms"] = int((time.monotonic() - started) * 1000)
-                return out
-            remaining = timeout - (time.monotonic() - started)
+                if candidate is None or ready[0] != candidate[0]:
+                    candidate_since = now_fn()
+                candidate = ready
+                if settle_seconds <= 0:
+                    last_status = self.session_status(sid)
+                    break
+                last_status = self.session_status(sid)
+                if last_status is not None and last_status != "running":
+                    break
+                if last_status is None and \
+                        now_fn() - candidate_since >= settle_seconds:
+                    break
+            remaining = timeout - (now_fn() - started)
             if remaining <= 0:
                 break
             sleep_fn(min(gap, remaining))
             gap = min(gap * 2, 2.0)
+        if candidate is not None:
+            reply, is_card, n_assistant = candidate
+            out["reply"] = reply
+            out["presentation"] = is_card
+            out["assistant_messages"] = n_assistant
+            out["status"] = last_status
+            out["settled"] = bool(
+                settle_seconds <= 0
+                or (last_status is not None and last_status != "running")
+                or (last_status is None and candidate_since is not None
+                    and now_fn() - candidate_since >= settle_seconds))
+            out["elapsed_ms"] = int((now_fn() - started) * 1000)
+            return out
         raise ApiError("network", "reply wait timed out (message was sent; not resent)",
                        detail={"attempted": True, "sent": True})
 
@@ -1387,6 +1462,27 @@ class MuseGateway:
     def fs_mkdir(self, path, recursive=True):
         return self._call_json(DAEMON, "POST", "/fs/mkdir",
                                body={"path": path, "recursive": bool(recursive)})
+
+    def _fs_read_bytes(self, remote_path):
+        offset = 0
+        chunks = []
+        while True:
+            res = self._call_json(
+                DAEMON, "POST", "/fs/read",
+                body={"path": remote_path, "offset": offset, "len": 262144})
+            b64 = res.get("data_base64") if isinstance(res.get("data_base64"), str) else ""
+            if b64:
+                piece = base64.b64decode(b64, validate=False)
+            else:
+                txt = next((res[k] for k in ("text", "content", "body")
+                            if isinstance(res.get(k), str)), "")
+                piece = txt.encode("utf-8")
+            chunks.append(piece)
+            got = res.get("len") if isinstance(res.get("len"), int) and res.get("len") >= 0 else len(piece)
+            if got < 262144 or not piece:
+                break
+            offset += got
+        return b"".join(chunks)
 
     def fs_upload(self, local_path, remote_path, overwrite=True, append=False):
         data = Path(local_path).read_bytes()
@@ -1401,12 +1497,28 @@ class MuseGateway:
                 "create_parent": True,
             },
         )
-        return {
+        out = {
             "ok": True,
             "path": res.get("path", remote_path),
+            "append": bool(append),
             "bytes_written": res.get("bytes_written", len(data)),
-            "sha256": hashlib.sha256(data).hexdigest(),
+            "chunk_sha256": hashlib.sha256(data).hexdigest(),
         }
+        if append:
+            # sha256 must describe the resulting file, not just the chunk;
+            # read it back. A read-back failure does not fail the upload.
+            try:
+                whole = self._fs_read_bytes(remote_path)
+                out["bytes"] = len(whole)
+                out["sha256"] = hashlib.sha256(whole).hexdigest()
+            except ApiError as e:
+                out["bytes"] = None
+                out["sha256"] = None
+                out["sha256_error"] = e.code
+        else:
+            out["bytes"] = len(data)
+            out["sha256"] = out["chunk_sha256"]
+        return out
 
     def fs_download(self, remote_path, local_path, raw=False):
         if raw:
@@ -1417,25 +1529,7 @@ class MuseGateway:
                                "gateway GET /fs/raw -> HTTP %d" % status,
                                status=status)
         else:
-            offset = 0
-            chunks = []
-            while True:
-                res = self._call_json(
-                    DAEMON, "POST", "/fs/read",
-                    body={"path": remote_path, "offset": offset, "len": 262144})
-                b64 = res.get("data_base64") if isinstance(res.get("data_base64"), str) else ""
-                if b64:
-                    piece = base64.b64decode(b64, validate=False)
-                else:
-                    txt = next((res[k] for k in ("text", "content", "body")
-                                if isinstance(res.get(k), str)), "")
-                    piece = txt.encode("utf-8")
-                chunks.append(piece)
-                got = res.get("len") if isinstance(res.get("len"), int) and res.get("len") >= 0 else len(piece)
-                if got < 262144 or not piece:
-                    break
-                offset += got
-            data = b"".join(chunks)
+            data = self._fs_read_bytes(remote_path)
         out = Path(local_path)
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_bytes(data)
@@ -1858,15 +1952,37 @@ def doctor(client):
     return out
 
 
+def doctor_exit(out):
+    """Doctor exit code: 0 only when authenticated. Egress/no-auth/session
+    failures map onto the shared taxonomy so scripts can branch on $?."""
+    if out.get("authenticated"):
+        return 0
+    if out.get("guest") == "egress-blocked":
+        return EXIT["egress-blocked"]
+    if not out.get("has_cookies"):
+        return EXIT["no-auth"]
+    return EXIT.get(out.get("session_err"), EXIT["auth-expired"])
+
+
+class _JsonArgumentParser(argparse.ArgumentParser):
+    """Argparse errors as one JSON object on stdout (exit 19), keeping the
+    stdout-always-JSON contract. --help still prints help and exits 0."""
+
+    def error(self, message):
+        emit({"ok": False, "error": "bad-arg", "msg": message,
+              "status": None, "detail": None})
+        raise SystemExit(EXIT["bad-arg"])
+
+
 def main(argv=None):
     argv = list(sys.argv[1:] if argv is None else argv)
     if argv and argv[0] == "--import-cookies":
         argv[0] = "import-cookies"
-    ap = argparse.ArgumentParser(prog="muse-cli")
+    ap = _JsonArgumentParser(prog="muse-cli")
     ap.add_argument("--cookies-file")
     ap.add_argument("--json", action="store_true", help="no-op; always JSON")
     ap.add_argument("--raw", action="store_true", help="zero stderr")
-    sub = ap.add_subparsers(dest="cmd")
+    sub = ap.add_subparsers(dest="cmd", parser_class=_JsonArgumentParser)
 
     p = sub.add_parser("import-cookies")
     p.add_argument("jarfile")
@@ -1933,11 +2049,15 @@ def main(argv=None):
     p.add_argument("--no-wait", action="store_true")
     p.add_argument("-o", "--out")
     p.add_argument("-t", "--timeout", type=int, default=120)
+    p.add_argument("--settle-seconds", type=float, default=8.0,
+                   help="reply-stability fallback when session status is "
+                        "unavailable; 0 = legacy first-text return")
     p = sub.add_parser("chats")
     p.add_argument("--create")
     p.add_argument("--rename", nargs=2, metavar=("ID", "TITLE"))
     p.add_argument("--delete")
     p.add_argument("--yes", action="store_true")
+    p.add_argument("--limit", type=int)
     p = sub.add_parser("gateway-call")
     p.add_argument("service", choices=sorted(_SERVICE))
     p.add_argument("method")
@@ -1963,8 +2083,10 @@ def main(argv=None):
 
     args = ap.parse_args(argv)
     if not args.cmd:
-        ap.print_help(sys.stderr)
-        return 19
+        emit({"ok": False, "error": "bad-arg",
+              "msg": "no command given (see --help)",
+              "status": None, "detail": None})
+        return EXIT["bad-arg"]
     try:
         if args.cmd == "import-cookies":
             src = Path(args.jarfile)
@@ -1989,8 +2111,10 @@ def main(argv=None):
         client = MuseWebAPI(cookies_file=args.cookies_file)
 
         if args.cmd == "doctor":
-            emit(doctor(client))
-            return 0
+            out = doctor(client)
+            out["ok"] = bool(out.get("authenticated"))
+            emit(out)
+            return doctor_exit(out)
         if args.cmd == "token":
             if not client.cookies:
                 raise ApiError("no-auth", "no cookies imported")
@@ -2110,7 +2234,7 @@ def main(argv=None):
                 elif args.cmd == "fs-search":
                     emit({"ok": True, "data": redact(gw.fs_search(args.contains))})
                 elif args.cmd == "list":
-                    emit(gw.chats())
+                    emit(gw.chats(limit=args.limit))
                 elif args.cmd == "read":
                     emit(gw.messages(limit=args.limit, session_id=args.cid))
                 elif args.cmd == "chats":
@@ -2121,19 +2245,22 @@ def main(argv=None):
                     elif args.delete:
                         emit(gw.chat_delete(args.delete, yes=args.yes))
                     else:
-                        emit(gw.chats())
+                        emit(gw.chats(limit=getattr(args, "limit", None)))
                 elif args.cmd == "chat":
                     res = gw.chat_send(
                         prompt,
                         session_id=args.cid,
                         wait=not args.no_wait,
                         timeout=args.timeout,
+                        settle_seconds=args.settle_seconds,
                     )
                     if args.out:
                         Path(args.out).write_text(json.dumps(res, indent=2))
                         emit({"ok": True, "f": args.out,
                               "s": Path(args.out).stat().st_size,
-                              "cid": res.get("session_id")})
+                              "cid": res.get("session_id"),
+                              "settled": res.get("settled"),
+                              "status": res.get("status")})
                     else:
                         emit(res)
                 elif args.cmd == "gateway-call":

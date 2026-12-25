@@ -145,3 +145,26 @@ connections; CLI is ready if attestation payload is ever documented.
   - `GET /skills` returned HTTP `404` on daemon
 - **Bug fixes**: Removed 40,000-char mid-JSON truncation in `emit()` (fixes invalid JSON on large `health`, `activity`, and `sentinel /approvals` payloads) and added clean `BrokenPipeError` handling when piped.
 - **Privacy sweep**: Removed personal name (`user`/`Alice`), replaced device UA (`Pixel 8`), and made timezone env-configurable (`MUSE_TIMEZONE`, default `UTC`). Zero cookies, tokens, PATs, JWTs, UUIDs, or emails in any code/doc file.
+
+## Update 2026-12-26 — settle fix + small findings (live deep test follow-up)
+
+Live deep test with the user's other-account jar (Colab lane; this VM is
+egress-blocked): 52/54, complex task report all checks pass. Found and fixed:
+
+- **`chat` returned interim commentary, not the settled final reply.**
+  Signal: `GET /api/session/list/{id}` `status` `running` -> `completed`
+  (health `active_turn_count`/`no_in_flight_work` do not reflect side-chat
+  turns, probed live). `chat_send` now settles on candidate + status left
+  `running`, with `--settle-seconds` stability fallback (default 8,
+  `0` = legacy first-text); timeout with a candidate returns
+  `settled:false`. Live retest 3/3 (simple, sleep-interim, complex).
+- `list --limit` was ignored; now truncates (`count` returned, `total` all).
+- Argparse errors were non-JSON exit 2; now JSON `bad-arg` exit 19.
+- Gateway HTTP 400 was unmapped `http-400` exit 1; now 400/405/409/422
+  `bad-arg`, 410 `not-found`, 5xx `network`, fallback `http-error` exit 25.
+- `upload --append` SHA covered only the chunk; now whole resulting file
+  (read back), chunk hash in `chunk_sha256`.
+- `doctor` exited 0 unauthenticated; now 0 only when authenticated.
+- `search` new-chat misses are indexing lag, not a CLI fault (documented).
+
+Unit tests: 34/34.

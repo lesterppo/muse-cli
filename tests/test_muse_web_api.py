@@ -93,6 +93,14 @@ class TestClassifyRedact(unittest.TestCase):
             (404, "", "not-found", 16),
             (429, "", "rate-limited", 14),
             (400, "checkpoint required", "challenge-required", 11),
+            (400, "bad query param", "bad-arg", 19),
+            (405, "", "bad-arg", 19),
+            (409, "", "bad-arg", 19),
+            (422, "", "bad-arg", 19),
+            (410, "", "not-found", 16),
+            (500, "", "network", 17),
+            (503, "", "network", 17),
+            (418, "", "http-error", 25),
         ]
         for status, body, code, exit_code in cases:
             self.assertEqual(m.classify_http_error(status, body), code)
@@ -393,9 +401,84 @@ class TestMuseGateway(unittest.TestCase):
             return 404, b""
 
         gw = m.MuseGateway(FakeNoiseSession(h))
-        res = gw.chat_send("ping", wait=True, timeout=5, sleep=lambda _: None)
+        res = gw.chat_send("ping", wait=True, timeout=5, sleep=lambda _: None,
+                           settle_seconds=0)
         self.assertTrue(res["ok"])
         self.assertEqual(res["reply"], "pong")
+        self.assertEqual(send_calls["n"], 1)
+
+    def _settle_gateway(self, history_seq, status_seq, send_calls):
+        """history_seq/status_seq: lists consumed one per poll (last repeats)."""
+        state = {"h": 0, "s": 0}
+
+        def h(service, verb, path, body, accept_first):
+            if path == "/chat/stream":
+                send_calls["n"] += 1
+                return 200, b""
+            if path.startswith("/chat/history"):
+                i = min(state["h"], len(history_seq) - 1)
+                state["h"] += 1
+                return 200, json.dumps({"chat_events": history_seq[i]}).encode()
+            if path.startswith("/api/session/list/"):
+                i = min(state["s"], len(status_seq) - 1)
+                state["s"] += 1
+                if status_seq[i] is None:
+                    return 404, b""
+                return 200, json.dumps({"status": status_seq[i]}).encode()
+            return 404, b""
+
+        return m.MuseGateway(FakeNoiseSession(h))
+
+    def test_chat_send_waits_past_interim_until_status_completed(self):
+        # Regression (live 2026-12-26): interim commentary is persisted as an
+        # assistant message while status is still "running"; returning on
+        # first assistant text yields the interim, not the final reply.
+        base = [{"role": "user", "text": "task"}]
+        interim = base + [{"role": "assistant", "text": "Working on it."}]
+        final = interim + [{"role": "assistant", "text": "FINAL_OK"}]
+        send_calls = {"n": 0}
+        gw = self._settle_gateway(
+            [base, interim, interim, final],
+            ["running", "running", "completed"], send_calls)
+        clock = {"t": 0.0}
+        res = gw.chat_send("task", session_id="s-side", wait=True, timeout=60,
+                           sleep=lambda s: clock.__setitem__("t", clock["t"] + s),
+                           clock=lambda: clock["t"])
+        self.assertIn("FINAL_OK", res["reply"])
+        self.assertTrue(res["settled"])
+        self.assertEqual(res["status"], "completed")
+        self.assertEqual(res["assistant_messages"], 2)
+        self.assertEqual(send_calls["n"], 1)
+
+    def test_chat_send_stability_fallback_without_status_route(self):
+        base = [{"role": "user", "text": "task"}]
+        interim = base + [{"role": "assistant", "text": "Working on it."}]
+        final = interim + [{"role": "assistant", "text": "FINAL_OK"}]
+        send_calls = {"n": 0}
+        gw = self._settle_gateway([base, interim, interim, final, final],
+                                  [None], send_calls)
+        clock = {"t": 0.0}
+        res = gw.chat_send("task", session_id="s-side", wait=True, timeout=120,
+                           settle_seconds=8.0,
+                           sleep=lambda s: clock.__setitem__("t", clock["t"] + s),
+                           clock=lambda: clock["t"])
+        self.assertIn("FINAL_OK", res["reply"])
+        self.assertTrue(res["settled"])
+        self.assertIsNone(res["status"])
+        self.assertEqual(send_calls["n"], 1)
+
+    def test_chat_send_timeout_with_candidate_returns_unsettled(self):
+        base = [{"role": "user", "text": "task"}]
+        interim = base + [{"role": "assistant", "text": "Working on it."}]
+        send_calls = {"n": 0}
+        gw = self._settle_gateway([base, interim], ["running"], send_calls)
+        clock = {"t": 0.0}
+        res = gw.chat_send("task", session_id="s-side", wait=True, timeout=10,
+                           sleep=lambda s: clock.__setitem__("t", clock["t"] + s),
+                           clock=lambda: clock["t"])
+        self.assertEqual(res["reply"], "Working on it.")
+        self.assertFalse(res["settled"])
+        self.assertEqual(res["status"], "running")
         self.assertEqual(send_calls["n"], 1)
 
     def test_raw_call_destructive_gate(self):
@@ -404,6 +487,80 @@ class TestMuseGateway(unittest.TestCase):
             gw.raw_call(m.DAEMON, "DELETE", "/x")
         self.assertEqual(cm.exception.code, "needs-yes")
         self.assertTrue(gw.raw_call(m.DAEMON, "DELETE", "/x", yes=True)["ok"])
+
+
+class TestSmallFindings(unittest.TestCase):
+    def test_chats_limit_and_total(self):
+        def h(service, verb, path, body, accept_first):
+            return 200, json.dumps({"sessions": [
+                {"session_id": "s-main", "title": "Main", "is_primary": True},
+                {"session_id": "s-1", "title": "One"},
+                {"session_id": "s-2", "title": "Two"},
+            ]}).encode()
+        gw = m.MuseGateway(FakeNoiseSession(h))
+        out = gw.chats(limit=2)
+        self.assertEqual(out["count"], 2)
+        self.assertEqual(out["total"], 3)
+        self.assertEqual(out["chats"][0]["kind"], "main")
+        self.assertEqual(gw.chats()["count"], 3)
+        with self.assertRaises(m.ApiError) as cm:
+            gw.chats(limit=0)
+        self.assertEqual(cm.exception.code, "bad-arg")
+
+    def test_argparse_errors_are_json_exit19(self):
+        import contextlib
+        for argv in (["bogus"], ["chat", "--timeout", "abc"], []):
+            buf = io.StringIO()
+            with contextlib.redirect_stdout(buf):
+                try:
+                    rc = m.main(argv)
+                except SystemExit as e:
+                    rc = e.code
+            self.assertEqual(rc, 19, argv)
+            obj = json.loads(buf.getvalue())
+            self.assertFalse(obj["ok"])
+            self.assertEqual(obj["error"], "bad-arg")
+
+    def test_doctor_exit_codes(self):
+        self.assertEqual(m.doctor_exit({"authenticated": True}), 0)
+        self.assertEqual(m.doctor_exit(
+            {"authenticated": False, "guest": "egress-blocked",
+             "has_cookies": True}), 22)
+        self.assertEqual(m.doctor_exit(
+            {"authenticated": False, "guest": "GREEN",
+             "has_cookies": False}), 20)
+        self.assertEqual(m.doctor_exit(
+            {"authenticated": False, "guest": "GREEN", "has_cookies": True,
+             "session_err": "auth-expired"}), 10)
+
+    def test_upload_append_sha_is_whole_file(self):
+        import hashlib
+        store = {"data": b"hello "}
+
+        def h(service, verb, path, body, accept_first):
+            if path == "/fs/write":
+                req = json.loads(body)
+                chunk = base64.b64decode(req["data_base64"])
+                store["data"] = store["data"] + chunk if req["append"] else chunk
+                return 200, json.dumps(
+                    {"path": req["path"], "bytes_written": len(chunk)}).encode()
+            if path == "/fs/read":
+                return 200, json.dumps({
+                    "data_base64": base64.b64encode(store["data"]).decode(),
+                    "len": len(store["data"])}).encode()
+            return 404, b""
+
+        gw = m.MuseGateway(FakeNoiseSession(h))
+        with tempfile.TemporaryDirectory() as d:
+            local = Path(d) / "chunk.txt"
+            local.write_bytes(b"world")
+            out = gw.fs_upload(str(local), "workspace/x.txt", append=True)
+        self.assertEqual(out["bytes"], 11)
+        self.assertEqual(out["sha256"],
+                         hashlib.sha256(b"hello world").hexdigest())
+        self.assertEqual(out["chunk_sha256"],
+                         hashlib.sha256(b"world").hexdigest())
+        self.assertNotEqual(out["sha256"], out["chunk_sha256"])
 
 
 if __name__ == "__main__":
