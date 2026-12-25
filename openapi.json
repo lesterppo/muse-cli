@@ -1,0 +1,5494 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "muse.ai web API (reverse-engineered)",
+    "version": "2026-12-25"
+  },
+  "servers": [
+    {
+      "url": "https://muse.ai"
+    }
+  ],
+  "paths": {
+    "/api/shopping": {
+      "get": {
+        "summary": "registry method shopping.product_details",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/shopping/cart": {
+      "get": {
+        "summary": "registry method shopping.cart",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/shopping/events": {
+      "post": {
+        "summary": "registry method shopping.events",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/saved/default": {
+      "get": {
+        "summary": "registry method saved.default_status",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      },
+      "post": {
+        "summary": "registry method saved.default_save",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/saved/items/{item_id}": {
+      "delete": {
+        "summary": "registry method saved.item_delete",
+        "x-classification": "DESTRUCTIVE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/hotels/results": {
+      "get": {
+        "summary": "registry method hotels.results (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/hotels/details": {
+      "get": {
+        "summary": "registry method hotels.details (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/hotels/events": {
+      "post": {
+        "summary": "registry method hotels.events (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/experiences/availability": {
+      "get": {
+        "summary": "registry method experiences.availability (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/experiences/details": {
+      "get": {
+        "summary": "registry method experiences.details (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/experiences/events": {
+      "post": {
+        "summary": "registry method experiences.events (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/wallet/saved_address": {
+      "get": {
+        "summary": "registry method wallet.saved_address.get (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/appointments/results": {
+      "get": {
+        "summary": "registry method appointments.results (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/appointments/details": {
+      "get": {
+        "summary": "registry method appointments.details (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/appointments/events": {
+      "post": {
+        "summary": "registry method appointments.events (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/rv-migration/enable-import": {
+      "post": {
+        "summary": "registry method rv_migration.enable_import (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/yolk/v1/rv-migration/enable-export": {
+      "post": {
+        "summary": "registry method rv_migration.enable_export (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/luks/status": {
+      "get": {
+        "summary": "registry method vault.luks_status (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/game/host/status": {
+      "get": {
+        "summary": "registry method muse_games.host_status",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/game/invites/{share_id}/state": {
+      "get": {
+        "summary": "registry method muse_games.invite_state",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/games/{slug}/playing": {
+      "get": {
+        "summary": "registry method muse_games.playing",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/game/platform/host?client={client}&token={token}": {
+      "post": {
+        "summary": "registry method muse_games.host_link.send",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/game/platform/host?client={client}&token={token}&wait={wait}": {
+      "get": {
+        "summary": "registry method muse_games.host_link.poll",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/game/platform/games/{name}/cover?token={token}": {
+      "get": {
+        "summary": "registry method muse_games.cover",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/link-preview": {
+      "post": {
+        "summary": "registry method link_preview (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/browser-activity/actions/{action_id}/snapshot": {
+      "get": {
+        "summary": "registry method browser_activity.snapshot",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/computer/previews/{task_id}/{sha256}": {
+      "get": {
+        "summary": "registry method computer.preview",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/chat/history": {
+      "get": {
+        "summary": "registry method chat.history",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/professional-consent/resume": {
+      "post": {
+        "summary": "registry method professional_consent.resume",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/chat/{thread_id}/seen": {
+      "post": {
+        "summary": "registry method chat.mark_seen",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/chat/sxs/select": {
+      "post": {
+        "summary": "registry method chat.sxs.select",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/sharing/media/copy-link": {
+      "post": {
+        "summary": "registry method sharing.media.copy_link (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/avatar/videos": {
+      "get": {
+        "summary": "registry method avatar.videos (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/sharing/eligibility": {
+      "get": {
+        "summary": "registry method sharing.eligibility (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/sharing/attempt": {
+      "post": {
+        "summary": "registry method sharing.attempt (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/sharing/prepare": {
+      "post": {
+        "summary": "registry method sharing.prepare (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/sharing/publish": {
+      "post": {
+        "summary": "registry method sharing.publish (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/sharing/seal": {
+      "post": {
+        "summary": "registry method sharing.seal (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/activity": {
+      "get": {
+        "summary": "registry method activity.list",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/activity/{id}": {
+      "get": {
+        "summary": "registry method activity.get",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/activity/goals/{goal_id}/actions": {
+      "get": {
+        "summary": "registry method activity.goal_actions",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/activity/subscribe": {
+      "post": {
+        "summary": "registry method activity.subscribe (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/tasks": {
+      "get": {
+        "summary": "registry method tasks.list",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/tasks/runs": {
+      "get": {
+        "summary": "registry method tasks.runs",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/tasks/{job_id}/run": {
+      "post": {
+        "summary": "registry method tasks.run",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/tasks/{job_id}/pause": {
+      "post": {
+        "summary": "registry method tasks.pause",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/tasks/{job_id}/resume": {
+      "post": {
+        "summary": "registry method tasks.resume",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/tasks/{job_id}": {
+      "delete": {
+        "summary": "registry method tasks.delete",
+        "x-classification": "DESTRUCTIVE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/meetings/{chat_id}/transcript": {
+      "get": {
+        "summary": "registry method meetings.transcript",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/meetings/{chat_id}/post": {
+      "post": {
+        "summary": "registry method meetings.post",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/meetings/{chat_id}/ask": {
+      "post": {
+        "summary": "registry method meetings.ask",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/meetings/{chat_id}/wrap_up": {
+      "post": {
+        "summary": "registry method meetings.wrap_up",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/meetings/{chat_id}/leave": {
+      "post": {
+        "summary": "registry method meetings.leave",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/session/list": {
+      "get": {
+        "summary": "registry method sessions.list",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/session/list/{id}": {
+      "get": {
+        "summary": "registry method sessions.get",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/skills": {
+      "get": {
+        "summary": "registry method skills.list",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/skills/disconnect": {
+      "post": {
+        "summary": "registry method skills.disconnect",
+        "x-classification": "DESTRUCTIVE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/skills/set-disabled": {
+      "post": {
+        "summary": "registry method skills.set_disabled",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/subagents": {
+      "get": {
+        "summary": "registry method subagents.list",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/subagents/status": {
+      "get": {
+        "summary": "registry method subagents.status",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/config": {
+      "get": {
+        "summary": "registry method config.get",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      },
+      "patch": {
+        "summary": "registry method config.update",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/health": {
+      "get": {
+        "summary": "registry method vm.health",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/debug/bug-report-logs": {
+      "post": {
+        "summary": "registry method bug_report_logs.create (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/debug/bug-report-logs/{file_id}": {
+      "get": {
+        "summary": "registry method bug_report_logs.download (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/debug/home-link-bug-reports": {
+      "post": {
+        "summary": "registry method home_link_bug_reports.collect (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/dyi/export": {
+      "post": {
+        "summary": "registry method dyi.export (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/product-improvements": {
+      "get": {
+        "summary": "registry method product_improvements.get (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      },
+      "post": {
+        "summary": "registry method product_improvements.set (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/email/mailbox": {
+      "get": {
+        "summary": "registry method email.mailbox.get (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      },
+      "post": {
+        "summary": "registry method email.mailbox.create (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      },
+      "patch": {
+        "summary": "registry method email.mailbox.update (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      },
+      "delete": {
+        "summary": "registry method email.mailbox.delete (noiseOnly)",
+        "x-classification": "DESTRUCTIVE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/email/mailbox/setup": {
+      "get": {
+        "summary": "registry method email.mailbox.setup (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/email/mailbox/address-availability": {
+      "get": {
+        "summary": "registry method email.mailbox.address_availability (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/email/mailbox/setup/end": {
+      "post": {
+        "summary": "registry method email.mailbox.setup.end (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/email/messages/{message_id}": {
+      "get": {
+        "summary": "registry method email.messages.get (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      },
+      "delete": {
+        "summary": "registry method email.messages.delete (noiseOnly)",
+        "x-classification": "DESTRUCTIVE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/email/messages/{message_id}/attachments/{index}": {
+      "get": {
+        "summary": "registry method email.attachment.get (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/email/threads": {
+      "get": {
+        "summary": "registry method email.threads.list (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/email/threads/{thread_id}": {
+      "get": {
+        "summary": "registry method email.threads.get (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/email/owners": {
+      "get": {
+        "summary": "registry method email.owners.list (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/email/owners/{owner_id}": {
+      "delete": {
+        "summary": "registry method email.owners.revoke (noiseOnly)",
+        "x-classification": "DESTRUCTIVE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/email/owners/challenges": {
+      "post": {
+        "summary": "registry method email.owner_challenges.create (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/email/owners/challenges/{challenge_id}/verify": {
+      "post": {
+        "summary": "registry method email.owner_challenges.verify (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/email/settings": {
+      "get": {
+        "summary": "registry method email.settings.get (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      },
+      "patch": {
+        "summary": "registry method email.settings.update (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/email/owner-candidates": {
+      "get": {
+        "summary": "registry method email.owner_candidates.list (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/invite/badge": {
+      "get": {
+        "summary": "registry method invite.badge.get (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/invite/badge/seen": {
+      "post": {
+        "summary": "registry method invite.badge.seen (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/health/enrollment": {
+      "get": {
+        "summary": "registry method vm.enrollment_health",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/voice/user-speech-started": {
+      "post": {
+        "summary": "registry method voice.user_speech_started",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/voice/calls/user-speech": {
+      "post": {
+        "summary": "registry method voice.calls.user_speech",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/voice/mic-status": {
+      "post": {
+        "summary": "registry method voice.mic_status",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/voice/active-voice": {
+      "get": {
+        "summary": "registry method voice.active_voice",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      },
+      "post": {
+        "summary": "registry method voice.active_voice.save",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/voice/calls/media-endpoint": {
+      "get": {
+        "summary": "registry method voice.calls.media_endpoint",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/voice/available-voices": {
+      "get": {
+        "summary": "registry method voice.available_voices",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/voice/catalog": {
+      "get": {
+        "summary": "registry method voice.catalog",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/voice/catalog/filters": {
+      "get": {
+        "summary": "registry method voice.catalog_filters",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/voice/speak": {
+      "post": {
+        "summary": "registry method voice.speak (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/voice/custom-voices": {
+      "get": {
+        "summary": "registry method voice.custom_voices.list",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/voice/custom-voices/{saved_voice_id}": {
+      "patch": {
+        "summary": "registry method voice.custom_voices.rename",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      },
+      "delete": {
+        "summary": "registry method voice.custom_voices.delete",
+        "x-classification": "DESTRUCTIVE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/voice/pipeline-profiles": {
+      "get": {
+        "summary": "registry method voice.pipeline_profiles",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/voice/pipeline-profile": {
+      "post": {
+        "summary": "registry method voice.select_pipeline_profile",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/voice/s2s-prompts": {
+      "get": {
+        "summary": "registry method voice.s2s_prompts",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/voice/s2s-prompt": {
+      "post": {
+        "summary": "registry method voice.select_s2s_prompt",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/voice/companion-models": {
+      "get": {
+        "summary": "registry method voice.companion_models",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/voice/companion-model": {
+      "post": {
+        "summary": "registry method voice.select_companion_model",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/voice/avatar-video/prepare": {
+      "post": {
+        "summary": "registry method voice.avatar_video.prepare (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/client/runtime-state": {
+      "post": {
+        "summary": "registry method client.runtime_state (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/voice/start-call": {
+      "post": {
+        "summary": "registry method voice.start_call",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/voice/end-call": {
+      "post": {
+        "summary": "registry method voice.end_call",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/voice/onboarding/reset": {
+      "post": {
+        "summary": "registry method voice.onboarding.reset",
+        "x-classification": "DESTRUCTIVE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/voice/announcement": {
+      "get": {
+        "summary": "registry method voice.announcement",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/messenger/fb-check": {
+      "get": {
+        "summary": "registry method messenger.fb-check",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/messenger_companion/pin-status": {
+      "get": {
+        "summary": "registry method messenger.pin_status",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/messenger_companion/unlock": {
+      "post": {
+        "summary": "registry method messenger_companion.unlock",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/messenger-read/unlock": {
+      "post": {
+        "summary": "registry method messenger-read.unlock",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/foa/accounts": {
+      "get": {
+        "summary": "registry method foa.accounts",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/foa_auth/callback": {
+      "post": {
+        "summary": "registry method foa_auth.callback",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/channels/status": {
+      "get": {
+        "summary": "registry method channels.status",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/channels/link": {
+      "post": {
+        "summary": "registry method channels.link",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/channels/unlink": {
+      "post": {
+        "summary": "registry method channels.unlink",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/shared-agents": {
+      "get": {
+        "summary": "registry method shared_agents.list",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/shared-agents/capabilities": {
+      "get": {
+        "summary": "registry method shared_agents.capabilities",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/shared-agents/{shared_agent_id}": {
+      "get": {
+        "summary": "registry method shared_agents.detail",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      },
+      "delete": {
+        "summary": "registry method shared_agents.delete",
+        "x-classification": "DESTRUCTIVE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/shared-agents/{shared_agent_id}/state": {
+      "patch": {
+        "summary": "registry method shared_agents.state.update",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/shared-agents/{shared_agent_id}/identity": {
+      "patch": {
+        "summary": "registry method shared_agents.identity.update",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/shared-agents/{shared_agent_id}/definition": {
+      "get": {
+        "summary": "registry method shared_agents.definition",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      },
+      "patch": {
+        "summary": "registry method shared_agents.definition.update",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/shared-agents/create-idempotent": {
+      "post": {
+        "summary": "registry method shared_agents.create",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/shared-agents/{shared_agent_id}/shares": {
+      "get": {
+        "summary": "registry method shared_agents.shares.list",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      },
+      "post": {
+        "summary": "registry method shared_agents.shares.create",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/shared-agents/{shared_agent_id}/shares/{share_id}/conversation": {
+      "get": {
+        "summary": "registry method shared_agents.shares.conversation",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/shared-agents/{shared_agent_id}/shares/{share_id}/revoke": {
+      "post": {
+        "summary": "registry method shared_agents.shares.revoke",
+        "x-classification": "DESTRUCTIVE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/shared-agents/remote/open": {
+      "post": {
+        "summary": "registry method shared_agents.remote.open (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/shared-agents/remote/send": {
+      "post": {
+        "summary": "registry method shared_agents.remote.send (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/memory/search": {
+      "post": {
+        "summary": "registry method memory.search",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/memory/get": {
+      "post": {
+        "summary": "registry method memory.get",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/memory/consolidate": {
+      "post": {
+        "summary": "registry method memory.consolidate",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/memory/reindex": {
+      "post": {
+        "summary": "registry method memory.reindex",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/safety-appeals/file": {
+      "get": {
+        "summary": "registry method appeals.packet (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/safety-appeals": {
+      "post": {
+        "summary": "registry method appeals.submit (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/bootstrap/reset": {
+      "post": {
+        "summary": "registry method bootstrap.reset",
+        "x-classification": "DESTRUCTIVE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/subscription/callback": {
+      "post": {
+        "summary": "registry method subscription.callback",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/subscription/redeem-complimentary": {
+      "post": {
+        "summary": "registry method subscription.redeem_complimentary",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/reactions/toggle": {
+      "post": {
+        "summary": "registry method reactions.toggle",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/oauth/callback": {
+      "post": {
+        "summary": "registry method oauth.callback",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/ac_oauth/callback": {
+      "post": {
+        "summary": "registry method ac_oauth.callback",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/github/installation/callback": {
+      "post": {
+        "summary": "registry method github.installation.callback",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api_key_auth/callback": {
+      "post": {
+        "summary": "registry method api_key_auth.callback",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/v1/custom-connectors/register": {
+      "post": {
+        "summary": "registry method custom_connectors.register",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/v1/custom-connectors/list": {
+      "post": {
+        "summary": "registry method custom_connectors.list",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/v1/custom-connectors/delete": {
+      "post": {
+        "summary": "registry method custom_connectors.delete",
+        "x-classification": "DESTRUCTIVE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/vm-migrations/latest": {
+      "get": {
+        "summary": "registry method vm_migrations.latest (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/connectors/{id}/accounts": {
+      "get": {
+        "summary": "registry method connectors.accounts",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/connectors/{id}/accounts/{account_id}/unlink": {
+      "post": {
+        "summary": "registry method connectors.accounts_unlink",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/connectors/{id}/accounts/link?capabilities={capabilities}&callback_client={callback_client}": {
+      "post": {
+        "summary": "registry method connectors.accounts_link",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/connectors": {
+      "get": {
+        "summary": "registry method connectors.list",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/connectors/homepage": {
+      "get": {
+        "summary": "registry method connectors.homepage",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/announcements": {
+      "get": {
+        "summary": "registry method announcements.get",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/announcements/seen": {
+      "post": {
+        "summary": "registry method announcements.seen",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/announcements/events": {
+      "post": {
+        "summary": "registry method announcements.events",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/announcements/responses": {
+      "post": {
+        "summary": "registry method announcements.responses",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/connectors/{id}": {
+      "get": {
+        "summary": "registry method connectors.get",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/connectors/{id}/connect/info": {
+      "get": {
+        "summary": "registry method connectors.connect_info",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/connectors/{id}/connect": {
+      "post": {
+        "summary": "registry method connectors.connect",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/connectors/{id}/permissions": {
+      "get": {
+        "summary": "registry method connectors.permissions",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/connectors/{id}/scopes/{method}/link": {
+      "post": {
+        "summary": "registry method connectors.scope_link",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/connectors/{id}/scopes/{method}/status": {
+      "post": {
+        "summary": "registry method connectors.scope_status",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/connectors/{id}/reconnect": {
+      "post": {
+        "summary": "registry method connectors.reconnect",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/connectors/{id}/accounts/{account_id}/reconnect": {
+      "post": {
+        "summary": "registry method connectors.accounts_reconnect",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/connectors/{id}/disconnect": {
+      "post": {
+        "summary": "registry method connectors.disconnect",
+        "x-classification": "DESTRUCTIVE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/connectors/{id}/webhooks": {
+      "get": {
+        "summary": "registry method connectors.webhooks",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/connectors/{id}/webhooks/registration": {
+      "get": {
+        "summary": "registry method connectors.webhook_registration",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/connectors/{id}/webhooks/{source_id}/setup": {
+      "post": {
+        "summary": "registry method connectors.webhook_setup_start",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/connectors/{id}/webhooks/setups/{binding_id}/retry": {
+      "post": {
+        "summary": "registry method connectors.webhook_setup_retry",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/connectors/{id}/webhooks/setups/{binding_id}/cancel": {
+      "post": {
+        "summary": "registry method connectors.webhook_setup_cancel",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/consent_auth/callback": {
+      "post": {
+        "summary": "registry method consent_auth.callback",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/username_password_auth/callback": {
+      "post": {
+        "summary": "registry method username_password_auth.callback",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/whatsapp/login": {
+      "post": {
+        "summary": "registry method whatsapp.login",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/whatsapp/install": {
+      "post": {
+        "summary": "registry method whatsapp.install",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/whatsapp_companion/link": {
+      "post": {
+        "summary": "registry method whatsapp_companion.link",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/whatsapp_companion/status": {
+      "get": {
+        "summary": "registry method whatsapp_companion.status",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/browser-task/{task_id}/websockify?mode=attach": {
+      "post": {
+        "summary": "registry method browser_stream.attach (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/voice/dictation?sample_rate_hz={sample_rate_hz}": {
+      "post": {
+        "summary": "registry method voice.dictation (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/browser-task/{task_id}": {
+      "get": {
+        "summary": "registry method browser_task.get",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/browser-task/{task_id}/clipboard/readiness": {
+      "post": {
+        "summary": "registry method browser_task.clipboard.readiness (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/browser-task/{task_id}/clipboard/copy": {
+      "post": {
+        "summary": "registry method browser_task.clipboard.copy (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/browser-task/{task_id}/clipboard/paste": {
+      "post": {
+        "summary": "registry method browser_task.clipboard.paste (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/browser-task/{task_id}/takeover": {
+      "post": {
+        "summary": "registry method browser_task.takeover",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/browser-task/{task_id}/takeover-attempt": {
+      "post": {
+        "summary": "registry method browser_task.takeover_attempt",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/browser-task/{task_id}/present": {
+      "post": {
+        "summary": "registry method browser_task.present",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/browser-task/{task_id}/viewer": {
+      "patch": {
+        "summary": "registry method browser_task.viewer (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/browser-task/{task_id}/heartbeat": {
+      "post": {
+        "summary": "registry method browser_task.heartbeat",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/browser-task/{task_id}/close": {
+      "post": {
+        "summary": "registry method browser_task.close",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/browser-task/{task_id}/release": {
+      "post": {
+        "summary": "registry method browser_task.release",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/browser-task/{task_id}/stop": {
+      "post": {
+        "summary": "registry method browser_task.stop",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/browser-task/{task_id}/refresh-environment": {
+      "post": {
+        "summary": "registry method browser_task.refresh_environment",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/browser-task/{task_id}/end-and-release": {
+      "post": {
+        "summary": "registry method browser_task.end_and_release",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/browser-task/{task_id}/lease": {
+      "get": {
+        "summary": "registry method browser_task.lease_info",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/browser/debug-access": {
+      "get": {
+        "summary": "registry method browser.debug_access.get (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/browser/lease-overrides": {
+      "get": {
+        "summary": "registry method browser.lease_overrides.get (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      },
+      "patch": {
+        "summary": "registry method browser.lease_overrides.set (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/browser/lease-overrides/release": {
+      "post": {
+        "summary": "registry method browser.lease_overrides.release (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/search/debug-overrides": {
+      "get": {
+        "summary": "registry method search.debug_overrides.get (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      },
+      "patch": {
+        "summary": "registry method search.debug_overrides.set (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/browser/lease": {
+      "post": {
+        "summary": "registry method browser.lease",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/computer/context": {
+      "get": {
+        "summary": "registry method computer.context",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/browser/cookies/clear": {
+      "post": {
+        "summary": "registry method browser.cookies.clear (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/browser/local-testing": {
+      "get": {
+        "summary": "registry method browser.local_testing.get (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      },
+      "patch": {
+        "summary": "registry method browser.local_testing.set (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/identity": {
+      "get": {
+        "summary": "registry method identity",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/avatar/assets": {
+      "get": {
+        "summary": "registry method avatar.assets",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/chat/themes": {
+      "get": {
+        "summary": "registry method chat.themes",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/chat/themes/set": {
+      "post": {
+        "summary": "registry method chat.themes.set",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/call": {
+      "post": {
+        "summary": "registry method iframe.call",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/voice/calls/join": {
+      "post": {
+        "summary": "registry method voice.calls.join",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/artifacts/share": {
+      "post": {
+        "summary": "registry method artifacts.share",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/artifacts/remove": {
+      "post": {
+        "summary": "registry method artifacts.remove",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/artifacts/fetch_url": {
+      "get": {
+        "summary": "registry method artifacts.fetch_url",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/artifacts": {
+      "get": {
+        "summary": "registry method artifacts.list",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/artifacts/pin": {
+      "post": {
+        "summary": "registry method artifacts.pin (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/artifacts/slides/rebuild": {
+      "post": {
+        "summary": "registry method artifacts.slides.rebuild (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/onboarding/variants": {
+      "get": {
+        "summary": "registry method onboarding.variants",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/onboarding/pages": {
+      "post": {
+        "summary": "registry method onboarding.pages.start",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/onboarding/complete": {
+      "post": {
+        "summary": "registry method onboarding.complete",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/onboarding/reset": {
+      "post": {
+        "summary": "registry method onboarding.reset",
+        "x-classification": "DESTRUCTIVE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/onboarding/tasks": {
+      "get": {
+        "summary": "registry method onboarding.tasks",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/onboarding/identity": {
+      "get": {
+        "summary": "registry method onboarding.identity",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      },
+      "post": {
+        "summary": "registry method onboarding.identity.set",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/goal_prompt": {
+      "post": {
+        "summary": "registry method goal_prompt",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/goals": {
+      "get": {
+        "summary": "registry method goals.list",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/goals/{id}": {
+      "get": {
+        "summary": "registry method goals.get",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      },
+      "patch": {
+        "summary": "registry method goals.update",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      },
+      "delete": {
+        "summary": "registry method goals.delete",
+        "x-classification": "DESTRUCTIVE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/goals/{id}/order": {
+      "patch": {
+        "summary": "registry method goals.reorder",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/podcasts/episodes": {
+      "get": {
+        "summary": "registry method podcasts.episodes.list",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/podcasts/feed": {
+      "get": {
+        "summary": "registry method podcasts.feed.get",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/podcasts/feeds": {
+      "get": {
+        "summary": "registry method podcasts.feeds.list",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/podcasts/episodes/{slug}": {
+      "delete": {
+        "summary": "registry method podcasts.episode.delete",
+        "x-classification": "DESTRUCTIVE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/goals/{goal_id}/suggestions/{suggestion_id}/decision": {
+      "post": {
+        "summary": "registry method goals.suggestions.decide",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/idea-cards": {
+      "get": {
+        "summary": "registry method api.idea-cards.list",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/ideas/reset": {
+      "post": {
+        "summary": "registry method api.ideas.reset",
+        "x-classification": "DESTRUCTIVE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/ideas/{id}/engagement": {
+      "post": {
+        "summary": "registry method api.ideas.engagement",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/ideas/{id}/feedback": {
+      "post": {
+        "summary": "registry method api.ideas.feedback",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/idea-cards/{ideaCardId}": {
+      "get": {
+        "summary": "registry method api.idea-cards.detail",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/idea-cards/{ideaCardId}/execute": {
+      "post": {
+        "summary": "registry method api.idea-cards.execute",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/idea-cards/{ideaCardId}/share": {
+      "post": {
+        "summary": "registry method api.idea-cards.share (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/idea-cards/{ideaCardId}/share-preview": {
+      "get": {
+        "summary": "registry method api.idea-cards.share-preview (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/idea-cards/{ideaCardId}/report": {
+      "post": {
+        "summary": "registry method api.idea-cards.report (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/idea-cards/{ideaCardId}/debug": {
+      "get": {
+        "summary": "registry method api.idea-cards.debug",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/ads/details": {
+      "get": {
+        "summary": "registry method ads.details",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/feed": {
+      "get": {
+        "summary": "registry method feed.list",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/feed/infinite": {
+      "get": {
+        "summary": "registry method feed.infinite (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/feed/status": {
+      "get": {
+        "summary": "registry method feed.status",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/feed/search": {
+      "get": {
+        "summary": "registry method feed.search",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/feed/units/{unit_id}": {
+      "get": {
+        "summary": "registry method feed.unit",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      },
+      "delete": {
+        "summary": "registry method feed.unit.delete",
+        "x-classification": "DESTRUCTIVE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/feed/units/{unit_id}/reaction": {
+      "post": {
+        "summary": "registry method feed.unit.reaction",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/feed/units/{unit_id}/tap": {
+      "post": {
+        "summary": "registry method feed.unit.tap",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/feed/units/seen": {
+      "post": {
+        "summary": "registry method feed.units.seen",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/feed/reorder": {
+      "post": {
+        "summary": "registry method feed.reorder",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/feed/regenerate": {
+      "post": {
+        "summary": "registry method feed.regenerate",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/feed/prompt": {
+      "get": {
+        "summary": "registry method feed.prompt.get",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      },
+      "patch": {
+        "summary": "registry method feed.prompt.update",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/feed/prompts/{prompt_id}": {
+      "delete": {
+        "summary": "registry method feed.prompts.delete",
+        "x-classification": "DESTRUCTIVE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/feed/social-source-icon/{source}": {
+      "get": {
+        "summary": "registry method feed.social_source_icon",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/feed/units/{unit_id}/media/{handle}": {
+      "get": {
+        "summary": "registry method feed.unit.media",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/redteam/mocks": {
+      "post": {
+        "summary": "registry method redteam.mocks.apply",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      },
+      "delete": {
+        "summary": "registry method redteam.mocks.clear",
+        "x-classification": "DESTRUCTIVE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      },
+      "get": {
+        "summary": "registry method redteam.mocks.get",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/redteam/mocks/sidecar": {
+      "get": {
+        "summary": "registry method redteam.sidecar.tail",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/redteam/safety-strikes": {
+      "get": {
+        "summary": "registry method redteam.strikes.get",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/redteam/safety-strikes/delete": {
+      "post": {
+        "summary": "registry method redteam.strikes.delete",
+        "x-classification": "DESTRUCTIVE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/check": {
+      "get": {
+        "summary": "registry method check",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/session/start": {
+      "post": {
+        "summary": "registry method session.start",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/session/archive": {
+      "post": {
+        "summary": "registry method session.archive",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/session/unarchive": {
+      "post": {
+        "summary": "registry method session.unarchive",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/session/pin": {
+      "post": {
+        "summary": "registry method session.pin",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/session/unpin": {
+      "post": {
+        "summary": "registry method session.unpin",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/session/rename": {
+      "post": {
+        "summary": "registry method session.rename",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/session/delete": {
+      "post": {
+        "summary": "registry method session.delete",
+        "x-classification": "DESTRUCTIVE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/chat/unread-count": {
+      "get": {
+        "summary": "registry method chat.unread_count",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/chat/poke": {
+      "post": {
+        "summary": "registry method chat.poke",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/onboarding": {
+      "get": {
+        "summary": "registry method onboarding.state",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/onboarding/questions": {
+      "get": {
+        "summary": "registry method onboarding.questions",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/spaces/v2": {
+      "get": {
+        "summary": "registry method spaces.list",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/spaces/{space_id}/side-chat": {
+      "get": {
+        "summary": "registry method spaces.side_chat.get (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      },
+      "put": {
+        "summary": "registry method spaces.side_chat.set (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/spaces/rename": {
+      "post": {
+        "summary": "registry method spaces.rename",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/spaces/v2/{slug}": {
+      "delete": {
+        "summary": "registry method spaces.delete",
+        "x-classification": "DESTRUCTIVE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/spaces/v2/{slug}?source=space": {
+      "delete": {
+        "summary": "registry method spaces.owned.delete",
+        "x-classification": "DESTRUCTIVE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/spaces/v2/{slug}?source=saved_space": {
+      "delete": {
+        "summary": "registry method spaces.saved.delete",
+        "x-classification": "DESTRUCTIVE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/spaces/v2/{slug}/save": {
+      "post": {
+        "summary": "registry method spaces.save",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/artifacts/save": {
+      "post": {
+        "summary": "registry method artifacts.save (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/artifacts/participation": {
+      "get": {
+        "summary": "registry method artifacts.participation.get (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      },
+      "post": {
+        "summary": "registry method artifacts.participation.update (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/spaces/share/{slug}/review": {
+      "get": {
+        "summary": "registry method spaces.share.review",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/spaces/share/{slug}": {
+      "post": {
+        "summary": "registry method spaces.share",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      },
+      "get": {
+        "summary": "registry method spaces.share.status",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      },
+      "delete": {
+        "summary": "registry method spaces.unshare",
+        "x-classification": "DESTRUCTIVE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/spaces/share/{slug}/settings": {
+      "get": {
+        "summary": "registry method spaces.sharing.settings",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      },
+      "post": {
+        "summary": "registry method spaces.share.settings.save",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/spaces/share/{slug}/audience": {
+      "get": {
+        "summary": "registry method spaces.audience.get",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/spaces/share/{slug}/audience/update": {
+      "post": {
+        "summary": "registry method spaces.audience.set",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/spaces/share/{slug}/fix": {
+      "post": {
+        "summary": "registry method spaces.share.fix",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/spaces/share/{slug}/template": {
+      "post": {
+        "summary": "registry method spaces.share.template.publish (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      },
+      "delete": {
+        "summary": "registry method spaces.share.template.withdraw (noiseOnly)",
+        "x-classification": "DESTRUCTIVE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/spaces/share/{slug}/template/tables": {
+      "post": {
+        "summary": "registry method spaces.share.template.tables (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/spaces/templates/card": {
+      "post": {
+        "summary": "registry method spaces.templates.card (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/spaces/{slug}/debug/summary": {
+      "get": {
+        "summary": "registry method spaces.debug.summary",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/spaces/{slug}/debug/invocations": {
+      "get": {
+        "summary": "registry method spaces.debug.invocations",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/spaces/{slug}/debug/invocations/{invocation_id}": {
+      "get": {
+        "summary": "registry method spaces.debug.invocation",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/spaces/{slug}/debug/log": {
+      "get": {
+        "summary": "registry method spaces.debug.log",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/spaces/{slug}/export.html": {
+      "get": {
+        "summary": "registry method spaces.export_html",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/spaces/cvm/{slug}/": {
+      "get": {
+        "summary": "registry method spaces.cvm.render",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/spaces/cvm/{slug}/{*subpath}": {
+      "get": {
+        "summary": "registry method spaces.cvm.get",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      },
+      "post": {
+        "summary": "registry method spaces.cvm.post",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/fs/stats": {
+      "post": {
+        "summary": "registry method fs.stats",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/fs/list": {
+      "post": {
+        "summary": "registry method fs.list",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/fs/stat": {
+      "post": {
+        "summary": "registry method fs.stat",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/fs/read": {
+      "post": {
+        "summary": "registry method fs.read",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/fs/reads": {
+      "post": {
+        "summary": "registry method fs.reads",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/fs/write": {
+      "post": {
+        "summary": "registry method peers.discretion.write (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/fs/delete": {
+      "post": {
+        "summary": "registry method fs.delete",
+        "x-classification": "DESTRUCTIVE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/fs/rename": {
+      "post": {
+        "summary": "registry method fs.rename",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/fs/mkdir": {
+      "post": {
+        "summary": "registry method fs.mkdir",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/fs/library": {
+      "post": {
+        "summary": "registry method fs.library",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/fs/export": {
+      "post": {
+        "summary": "registry method fs.export",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/fs/raw/{*path}": {
+      "get": {
+        "summary": "registry method fs.raw",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/fs/thumbnail/{*path}": {
+      "get": {
+        "summary": "registry method fs.thumbnail",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/idea-cards/media/{handle}": {
+      "get": {
+        "summary": "registry method idea-cards.media",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/fs/search": {
+      "post": {
+        "summary": "registry method fs.search",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/git/log": {
+      "post": {
+        "summary": "registry method git.log",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/git/show_file": {
+      "post": {
+        "summary": "registry method git.show_file",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/nodes/invoke-result": {
+      "post": {
+        "summary": "registry method nodes.invoke_result",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/nodes/invoke-ack": {
+      "post": {
+        "summary": "registry method nodes.invoke_ack",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/nodes/sync": {
+      "post": {
+        "summary": "registry method nodes.sync",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/nodes/list": {
+      "post": {
+        "summary": "registry method node.list",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/nodes/register": {
+      "post": {
+        "summary": "registry method node.register",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/nodes/heartbeat": {
+      "post": {
+        "summary": "registry method node.heartbeat",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/nodes/unpair": {
+      "post": {
+        "summary": "registry method node.unpair",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/nodes/rename": {
+      "post": {
+        "summary": "registry method node.rename",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/nodes/disconnect": {
+      "post": {
+        "summary": "registry method node.disconnect",
+        "x-classification": "DESTRUCTIVE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/pin-reminder/update": {
+      "post": {
+        "summary": "registry method pin.update",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/pin-reminder/confirm": {
+      "post": {
+        "summary": "registry method pin.reminder_confirm",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/wallet": {
+      "get": {
+        "summary": "registry method wallet.get",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      },
+      "post": {
+        "summary": "registry method wallet.set",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/wallet/checkout-info": {
+      "get": {
+        "summary": "registry method wallet.checkout_info",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/wallet/preference": {
+      "get": {
+        "summary": "registry method wallet.preference.get",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      },
+      "post": {
+        "summary": "registry method wallet.preference.set",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/wallet/payment-verification/start": {
+      "post": {
+        "summary": "registry method wallet.payment_verification.start",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/wallet/payment-verification/callback": {
+      "post": {
+        "summary": "registry method wallet.payment_verification.callback",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/approvals": {
+      "get": {
+        "summary": "registry method egress.approvals",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/approvals/{approval_id}": {
+      "get": {
+        "summary": "registry method egress.approval",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/approvals/{approval_id}/editable-message": {
+      "get": {
+        "summary": "registry method egress.approval.editable_message",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/approvals/{approval_id}/decide": {
+      "post": {
+        "summary": "registry method egress.approval.decide",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/approvals/{approval_id}/vault-preapproval/key": {
+      "get": {
+        "summary": "registry method egress.approval.vault_preapproval.key (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/approvals/{approval_id}/vault-preapproval/store": {
+      "post": {
+        "summary": "registry method egress.approval.vault_preapproval.store (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/approvals/{approval_id}/vault-preapproval/cancel": {
+      "post": {
+        "summary": "registry method egress.approval.vault_preapproval.cancel (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/approvals/{approval_id}/edit-message": {
+      "post": {
+        "summary": "registry method egress.approval.edit_message",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/approvals/history": {
+      "get": {
+        "summary": "registry method egress.approval.history",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/permissions": {
+      "get": {
+        "summary": "registry method egress.permissions",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/permissions/settings": {
+      "get": {
+        "summary": "registry method permissions.settings",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      },
+      "patch": {
+        "summary": "registry method permissions.settings.update",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/permissions/inventory": {
+      "get": {
+        "summary": "registry method permissions.inventory",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/permissions/hitl": {
+      "patch": {
+        "summary": "registry method egress.permissions.hitl",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/permissions/hitl/snooze": {
+      "delete": {
+        "summary": "registry method egress.permissions.hitl.snooze.delete",
+        "x-classification": "DESTRUCTIVE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/permissions/tproxy": {
+      "patch": {
+        "summary": "registry method egress.permissions.tproxy",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/permissions/mitm": {
+      "patch": {
+        "summary": "registry method egress.permissions.mitm",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/permissions/sni-rejection": {
+      "patch": {
+        "summary": "registry method egress.permissions.sni_rejection",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/permissions/active": {
+      "get": {
+        "summary": "registry method egress.permissions.active",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      },
+      "patch": {
+        "summary": "registry method egress.permissions.active.update",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/permissions/scopes/{scope_type}/{scope_id}": {
+      "get": {
+        "summary": "registry method egress.permissions.scoped",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      },
+      "patch": {
+        "summary": "registry method egress.permissions.scoped.update",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/permissions/revoke": {
+      "post": {
+        "summary": "registry method egress.permissions.revoke",
+        "x-classification": "DESTRUCTIVE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/permissions/reset": {
+      "post": {
+        "summary": "registry method egress.permissions.reset",
+        "x-classification": "DESTRUCTIVE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/permissions/network-rules": {
+      "patch": {
+        "summary": "registry method egress.permissions.network_rules",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/permissions/connectors/{connector}": {
+      "patch": {
+        "summary": "registry method egress.permissions.connector",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      },
+      "delete": {
+        "summary": "registry method egress.permissions.connector.reset",
+        "x-classification": "DESTRUCTIVE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/v1/ssh/operator/enable": {
+      "post": {
+        "summary": "registry method ssh.operator.enable (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/v1/ssh/operator/disable": {
+      "post": {
+        "summary": "registry method ssh.operator.disable (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/v1/credentials/list": {
+      "get": {
+        "summary": "registry method credentials.list",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/v1/credentials/catalog": {
+      "get": {
+        "summary": "registry method credentials.catalog (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/v1/credentials/catalog/details": {
+      "get": {
+        "summary": "registry method credentials.catalog.details (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/v1/credentials/catalog/update": {
+      "post": {
+        "summary": "registry method credentials.catalog.update (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/v1/credentials/catalog/delete": {
+      "post": {
+        "summary": "registry method credentials.catalog.delete (noiseOnly)",
+        "x-classification": "DESTRUCTIVE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/v1/credentials/register": {
+      "post": {
+        "summary": "registry method credentials.register",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/v1/credentials/capture": {
+      "post": {
+        "summary": "registry method credentials.capture (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      },
+      "put": {
+        "summary": "registry method credentials.capture.update (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/v1/credentials/capture/external-provider/request": {
+      "post": {
+        "summary": "registry method credentials.capture.external_provider.request (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/v1/credentials/capture/external-provider/fulfill": {
+      "post": {
+        "summary": "registry method credentials.capture.external_provider.fulfill (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/widgets/credential-capture-completed": {
+      "post": {
+        "summary": "registry method widgets.credential_capture_completed (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/v1/credentials/delete": {
+      "post": {
+        "summary": "registry method credentials.delete",
+        "x-classification": "DESTRUCTIVE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/travelers": {
+      "get": {
+        "summary": "registry method travelers.list (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/travelers/form": {
+      "get": {
+        "summary": "registry method travelers.form (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/travelers/save": {
+      "post": {
+        "summary": "registry method travelers.save (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/travelers/delete": {
+      "post": {
+        "summary": "registry method travelers.delete (noiseOnly)",
+        "x-classification": "DESTRUCTIVE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/chat/history-window": {
+      "get": {
+        "summary": "registry method chat.history_window (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/chat/cancel": {
+      "post": {
+        "summary": "registry method chat.cancel (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/chat/delete-turn": {
+      "post": {
+        "summary": "registry method chat.delete_turn (noiseOnly)",
+        "x-classification": "DESTRUCTIVE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/chat/delete-message": {
+      "post": {
+        "summary": "registry method chat.delete_message (noiseOnly)",
+        "x-classification": "DESTRUCTIVE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/chats/warmup": {
+      "post": {
+        "summary": "registry method chats.warmup (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/phone-call/{phone_call_id}/subscribe": {
+      "post": {
+        "summary": "registry method phone_call.watch (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/phone-call/{phone_call_id}/stop": {
+      "post": {
+        "summary": "registry method phone_call.stop",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/chat/message": {
+      "get": {
+        "summary": "registry method chat.message_get (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/chat/search": {
+      "get": {
+        "summary": "registry method chat.search (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/client/register-capabilities": {
+      "post": {
+        "summary": "registry method client.register_capabilities (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/client/invoke-result": {
+      "post": {
+        "summary": "registry method client.invoke.result (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/ping": {
+      "post": {
+        "summary": "registry method connection.ping (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/model": {
+      "get": {
+        "summary": "registry method model.get (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      },
+      "post": {
+        "summary": "registry method model.set (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/widgets/state": {
+      "post": {
+        "summary": "registry method widgets.state.set (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/widgets/state/patch": {
+      "post": {
+        "summary": "registry method widgets.state.patch (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/navigation/subscribe": {
+      "post": {
+        "summary": "registry method navigation.subscribe (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/navigation/recents/touch": {
+      "post": {
+        "summary": "registry method navigation.recents.touch (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/navigation/pinned/set": {
+      "post": {
+        "summary": "registry method navigation.pinned.set (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/navigation/tab-order": {
+      "get": {
+        "summary": "registry method navigation.tab_order.get (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      },
+      "put": {
+        "summary": "registry method navigation.tab_order.set (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/navigation/tab-order?games=true": {
+      "get": {
+        "summary": "registry method navigation.tab_order.get_games (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      },
+      "put": {
+        "summary": "registry method navigation.tab_order.set_games (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/artifacts/placement": {
+      "post": {
+        "summary": "registry method artifacts.placement.set (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/spaces/icons/{asset}": {
+      "get": {
+        "summary": "registry method spaces.glyph",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/chat/stream": {
+      "post": {
+        "summary": "registry method chat.stream (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/chat/stream-events": {
+      "post": {
+        "summary": "registry method chat.stream_events (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/chat/subscribe": {
+      "post": {
+        "summary": "registry method chat.subscribe (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/fs/subscribe": {
+      "post": {
+        "summary": "registry method fs.subscribe (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/identity/subscribe": {
+      "post": {
+        "summary": "registry method identity.subscribe (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/spaces/subscribe": {
+      "post": {
+        "summary": "registry method spaces.subscribe (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/artifacts/subscribe": {
+      "post": {
+        "summary": "registry method artifacts.subscribe (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/tasks/subscribe": {
+      "post": {
+        "summary": "registry method tasks.subscribe (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/themes/subscribe": {
+      "post": {
+        "summary": "registry method theme.subscribe (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/computer/subscribe": {
+      "post": {
+        "summary": "registry method computer.subscribe (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/peers/invites": {
+      "post": {
+        "summary": "registry method peers.invites.create (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      },
+      "get": {
+        "summary": "registry method peers.invites.list (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/peers/requests": {
+      "get": {
+        "summary": "registry method peers.requests.list (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/peers/requests/{request_id}?request_protocol=credential_v1": {
+      "get": {
+        "summary": "registry method peers.credentialRequests.get (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/peers/requests/{request_id}?request_protocol=credential_v1&expected_request_revision={expected_request_revision}": {
+      "delete": {
+        "summary": "registry method peers.credentialRequests.cancel (noiseOnly)",
+        "x-classification": "DESTRUCTIVE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/peers/inbox/{delivery_id}/accept?request_protocol=credential_v1&expected_request_revision={expected_request_revision}": {
+      "post": {
+        "summary": "registry method peers.credentialRequests.accept (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/peers/inbox/{delivery_id}/decline?request_protocol=credential_v1&expected_request_revision={expected_request_revision}": {
+      "post": {
+        "summary": "registry method peers.credentialRequests.decline (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/peers/status": {
+      "get": {
+        "summary": "registry method peers.status (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/peers": {
+      "get": {
+        "summary": "registry method peers.list (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/peers/{muse_id}?relationship_generation_id={relationship_generation_id}&relationship_revision={relationship_revision}&relationship_started_at_ms={relationship_started_at_ms}&request_expires_at_ms={request_expires_at_ms}": {
+      "delete": {
+        "summary": "registry method peers.disconnect (noiseOnly)",
+        "x-classification": "DESTRUCTIVE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/peers/{muse_id}": {
+      "patch": {
+        "summary": "registry method peers.update (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/peers/{muse_id}/reset_conversation": {
+      "post": {
+        "summary": "registry method peers.reset_conversation (noiseOnly)",
+        "x-classification": "DESTRUCTIVE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/peers/suggestions": {
+      "get": {
+        "summary": "registry method peers.suggestions (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/peers/suggestions/search": {
+      "post": {
+        "summary": "registry method peers.suggestions.search (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/peers/invites/{invite_id}/link?short_link=true": {
+      "get": {
+        "summary": "registry method peers.invites.link (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/peers/invites/accept": {
+      "post": {
+        "summary": "registry method peers.invites.accept (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/peers/invites/open": {
+      "post": {
+        "summary": "registry method peers.invites.open (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/peers/invites/decline": {
+      "post": {
+        "summary": "registry method peers.invites.decline (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/peers/invites/opened": {
+      "get": {
+        "summary": "registry method peers.invites.opened (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/peers/inbox/deliver": {
+      "post": {
+        "summary": "registry method peers.inbox.deliver (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/peers/inbox": {
+      "get": {
+        "summary": "registry method peers.inbox.list (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/peers/inbox/decline": {
+      "post": {
+        "summary": "registry method peers.inbox.decline (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/peers/inbox/{delivery_id}/accept": {
+      "post": {
+        "summary": "registry method peers.inbox.acceptById (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/peers/invites/{invite_id}/delivery": {
+      "post": {
+        "summary": "registry method peers.invites.delivery (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/peers/activity": {
+      "get": {
+        "summary": "registry method peers.activity.list (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/peers/activity/{activity_id}/dismiss": {
+      "post": {
+        "summary": "registry method peers.activity.dismiss (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/peers/activity/{activity_id}/ignore": {
+      "post": {
+        "summary": "registry method peers.activity.ignore (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/peers/{muse_id}/rules": {
+      "get": {
+        "summary": "registry method peers.rules.list (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/peers/connections/{connection_id}": {
+      "get": {
+        "summary": "registry method peers.connections.get (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/peers/connections": {
+      "get": {
+        "summary": "registry method peers.connections.list (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/peers/connections/{connection_id}/related": {
+      "get": {
+        "summary": "registry method peers.connections.related (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/peers/connections/{connection_id}/resources": {
+      "get": {
+        "summary": "registry method peers.connections.resources (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/peers/connections/{connection_id}/disconnect": {
+      "post": {
+        "summary": "registry method peers.connections.disconnect (noiseOnly)",
+        "x-classification": "DESTRUCTIVE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/peers/connections/{connection_id}/share": {
+      "post": {
+        "summary": "registry method peers.connections.share (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/peers/shared/{share_id}/target": {
+      "get": {
+        "summary": "registry method peers.shared.target (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/peers/connections/{connection_id}/connect": {
+      "post": {
+        "summary": "registry method peers.connections.connect (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/peers/{muse_id}/rules/{rule_id}": {
+      "delete": {
+        "summary": "registry method peers.rules.delete (noiseOnly)",
+        "x-classification": "DESTRUCTIVE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/peers/invites/{invite_id}": {
+      "delete": {
+        "summary": "registry method peers.invites.revoke (noiseOnly)",
+        "x-classification": "DESTRUCTIVE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/peers/requests/{relationship_generation_id}/sas": {
+      "get": {
+        "summary": "registry method peers.requests.sas (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/peers/requests/{relationship_generation_id}/sas/confirm": {
+      "post": {
+        "summary": "registry method peers.requests.sas.confirm (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/peers/requests/{relationship_generation_id}/confirm": {
+      "post": {
+        "summary": "registry method peers.requests.confirm (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/peers/{muse_id}/photo/{sha256}": {
+      "get": {
+        "summary": "registry method peers.photo (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/peers/{connection_id}/photo/{sha256}": {
+      "get": {
+        "summary": "registry method peers.groupPicture (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/peers/{muse_id}/avatar/{sha256}": {
+      "get": {
+        "summary": "registry method peers.avatar (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/peers/{muse_id}/pair-clip/{sha256}": {
+      "get": {
+        "summary": "registry method peers.pairClip (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/peer-spaces/share": {
+      "post": {
+        "summary": "registry method peerSpaces.share (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/peer-spaces/unshare": {
+      "post": {
+        "summary": "registry method peerSpaces.unshare (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/peer-goals/unshare": {
+      "post": {
+        "summary": "registry method peerGoals.unshare (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/peer-spaces/shares/{slug}": {
+      "get": {
+        "summary": "registry method peerSpaces.shares.list (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/peer-spaces/shared-with-me": {
+      "get": {
+        "summary": "registry method peerSpaces.sharedWithMe.list (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/peer-spaces/invited/{host_muse}/{space_id}": {
+      "get": {
+        "summary": "registry method peerSpaces.invited.get (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/peer-spaces/by-id/{host_muse}/{space_id}/_access_request": {
+      "post": {
+        "summary": "registry method peerSpaces.accessRequest (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/peer-spaces/collaborators/{slug}": {
+      "get": {
+        "summary": "registry method peerSpaces.collaborators.get (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      },
+      "put": {
+        "summary": "registry method peerSpaces.collaborators.set (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/peer-spaces/by-id/{host_muse}/{space_id}/_members": {
+      "get": {
+        "summary": "registry method peerSpaces.members (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/peer-spaces/{host_muse}/{slug}/": {
+      "get": {
+        "summary": "registry method peerSpaces.document (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/peer-spaces/{host_muse}/{slug}/{*subpath}": {
+      "get": {
+        "summary": "registry method peerSpaces.asset (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/peer-spaces/by-id/{host_muse}/{space_id}/{*subpath}": {
+      "get": {
+        "summary": "registry method peerSpaces.get (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      },
+      "post": {
+        "summary": "registry method peerSpaces.post (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/peer-spaces/by-id/{host_muse}/{space_id}/export.html": {
+      "get": {
+        "summary": "registry method peerSpaces.export_html (noiseOnly)",
+        "x-classification": "NOISE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/": {
+      "get": {
+        "summary": "Landing/login or app shell",
+        "x-classification": "GREEN-guest",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/consent/status": {
+      "get": {
+        "summary": "Consent status, sets datr",
+        "x-classification": "GREEN-guest",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/session": {
+      "get": {
+        "summary": "Session gate -> vm endpoint_url",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/hatch/token": {
+      "post": {
+        "summary": "Gateway auth_token+notary_token (browser headers required)",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/hatch/noise-notary-token": {
+      "post": {
+        "summary": "Noise notary token",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/hatch/vm/wake": {
+      "post": {
+        "summary": "Wake VM {vm_id,retry_count}",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/client-version": {
+      "get": {
+        "summary": "deploymentId/gitHash",
+        "x-classification": "AUTH",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/logout": {
+      "post": {
+        "summary": "Log out (kills imported session)",
+        "x-classification": "DESTRUCTIVE",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    }
+  }
+}
