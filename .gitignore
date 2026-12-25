@@ -1,0 +1,7 @@
+auth.json
+.muse-web-cli/
+.env
+__pycache__/
+*.jar
+cookies*.txt
+hidden/
