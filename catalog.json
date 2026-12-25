@@ -1,0 +1,4591 @@
+{
+ "source": "authenticated muse.ai bundles 2026-12-25 (120 chunks, 6.36MB) + live probes via Colab lane",
+ "mapped": "2026-12-25",
+ "count": 511,
+ "note": "Registry paths are HTTP-like methods tunnelled over Noise_XX_25519_AESGCM_SHA256 WS wss://hatch.metaaivm.com/v1/noise?vm_id&auth_token&notary_token&app_id=hatch-web&app_version=2. NOISE = noiseOnly in bundle. Chat send requires Noise attestation proof (msg1 nonce + msg3 VM/client proof); plain cookie CLI cannot complete it (server closed after empty-payload msg3).",
+ "operations": [
+  {
+   "method": "GET",
+   "path": "/api/shopping",
+   "name": "shopping.merchant_details",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method shopping.merchant_details",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/api/shopping",
+   "name": "shopping.product_details",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method shopping.product_details",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/api/shopping/cart",
+   "name": "shopping.cart",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method shopping.cart",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/api/shopping/events",
+   "name": "shopping.events",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method shopping.events",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/api/saved/default",
+   "name": "saved.default_status",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method saved.default_status",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/api/saved/default",
+   "name": "saved.default_save",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method saved.default_save",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "DELETE",
+   "path": "/api/saved/items/{item_id}",
+   "name": "saved.item_delete",
+   "classification": "DESTRUCTIVE",
+   "service": null,
+   "summary": "registry method saved.item_delete",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/api/hotels/results",
+   "name": "hotels.results",
+   "classification": "NOISE",
+   "service": "daemon",
+   "summary": "registry method hotels.results (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/api/hotels/details",
+   "name": "hotels.details",
+   "classification": "NOISE",
+   "service": "daemon",
+   "summary": "registry method hotels.details (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/api/hotels/events",
+   "name": "hotels.events",
+   "classification": "NOISE",
+   "service": "daemon",
+   "summary": "registry method hotels.events (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/api/experiences/availability",
+   "name": "experiences.availability",
+   "classification": "NOISE",
+   "service": "daemon",
+   "summary": "registry method experiences.availability (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/api/experiences/details",
+   "name": "experiences.details",
+   "classification": "NOISE",
+   "service": "daemon",
+   "summary": "registry method experiences.details (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/api/experiences/events",
+   "name": "experiences.events",
+   "classification": "NOISE",
+   "service": "daemon",
+   "summary": "registry method experiences.events (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/api/wallet/saved_address",
+   "name": "wallet.saved_address.get",
+   "classification": "NOISE",
+   "service": null,
+   "summary": "registry method wallet.saved_address.get (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/api/appointments/results",
+   "name": "appointments.results",
+   "classification": "NOISE",
+   "service": "daemon",
+   "summary": "registry method appointments.results (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/api/appointments/details",
+   "name": "appointments.details",
+   "classification": "NOISE",
+   "service": "daemon",
+   "summary": "registry method appointments.details (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/api/appointments/events",
+   "name": "appointments.events",
+   "classification": "NOISE",
+   "service": "daemon",
+   "summary": "registry method appointments.events (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/rv-migration/enable-import",
+   "name": "rv_migration.enable_import",
+   "classification": "NOISE",
+   "service": "vault",
+   "summary": "registry method rv_migration.enable_import (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/yolk/v1/rv-migration/enable-export",
+   "name": "rv_migration.enable_export",
+   "classification": "NOISE",
+   "service": "yolk",
+   "summary": "registry method rv_migration.enable_export (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/luks/status",
+   "name": "vault.luks_status",
+   "classification": "NOISE",
+   "service": "vault",
+   "summary": "registry method vault.luks_status (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/api/game/host/status",
+   "name": "muse_games.host_status",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method muse_games.host_status",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/api/game/invites/{share_id}/state",
+   "name": "muse_games.invite_state",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method muse_games.invite_state",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/api/games/{slug}/playing",
+   "name": "muse_games.playing",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method muse_games.playing",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/api/game/platform/host?client={client}&token={token}",
+   "name": "muse_games.host_link.send",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method muse_games.host_link.send",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/api/game/platform/host?client={client}&token={token}&wait={wait}",
+   "name": "muse_games.host_link.poll",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method muse_games.host_link.poll",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/api/game/platform/games/{name}/cover?token={token}",
+   "name": "muse_games.cover",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method muse_games.cover",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/api/link-preview",
+   "name": "link_preview",
+   "classification": "NOISE",
+   "service": null,
+   "summary": "registry method link_preview (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/api/browser-activity/actions/{action_id}/snapshot",
+   "name": "browser_activity.snapshot",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method browser_activity.snapshot",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/api/computer/previews/{task_id}/{sha256}",
+   "name": "computer.preview",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method computer.preview",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/chat/history",
+   "name": "chat.history",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method chat.history",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/api/professional-consent/resume",
+   "name": "professional_consent.resume",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method professional_consent.resume",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/api/chat/{thread_id}/seen",
+   "name": "chat.mark_seen",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method chat.mark_seen",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/api/chat/sxs/select",
+   "name": "chat.sxs.select",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method chat.sxs.select",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/api/sharing/media/copy-link",
+   "name": "sharing.media.copy_link",
+   "classification": "NOISE",
+   "service": "daemon",
+   "summary": "registry method sharing.media.copy_link (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/avatar/videos",
+   "name": "avatar.videos",
+   "classification": "NOISE",
+   "service": "daemon",
+   "summary": "registry method avatar.videos (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/api/sharing/eligibility",
+   "name": "sharing.eligibility",
+   "classification": "NOISE",
+   "service": "daemon",
+   "summary": "registry method sharing.eligibility (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/api/sharing/attempt",
+   "name": "sharing.attempt",
+   "classification": "NOISE",
+   "service": "daemon",
+   "summary": "registry method sharing.attempt (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/api/sharing/prepare",
+   "name": "sharing.prepare",
+   "classification": "NOISE",
+   "service": "daemon",
+   "summary": "registry method sharing.prepare (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/api/sharing/publish",
+   "name": "sharing.publish",
+   "classification": "NOISE",
+   "service": "daemon",
+   "summary": "registry method sharing.publish (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/api/sharing/seal",
+   "name": "sharing.seal",
+   "classification": "NOISE",
+   "service": "daemon",
+   "summary": "registry method sharing.seal (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/activity",
+   "name": "activity.list",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method activity.list",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/activity/{id}",
+   "name": "activity.get",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method activity.get",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/activity/goals/{goal_id}/actions",
+   "name": "activity.goal_actions",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method activity.goal_actions",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/activity/subscribe",
+   "name": "activity.subscribe",
+   "classification": "NOISE",
+   "service": null,
+   "summary": "registry method activity.subscribe (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/tasks",
+   "name": "tasks.list",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method tasks.list",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/tasks/runs",
+   "name": "tasks.runs",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method tasks.runs",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/tasks/{job_id}/run",
+   "name": "tasks.run",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method tasks.run",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/api/tasks/{job_id}/pause",
+   "name": "tasks.pause",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method tasks.pause",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/api/tasks/{job_id}/resume",
+   "name": "tasks.resume",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method tasks.resume",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "DELETE",
+   "path": "/api/tasks/{job_id}",
+   "name": "tasks.delete",
+   "classification": "DESTRUCTIVE",
+   "service": null,
+   "summary": "registry method tasks.delete",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/api/meetings/{chat_id}/transcript",
+   "name": "meetings.transcript",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method meetings.transcript",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/api/meetings/{chat_id}/post",
+   "name": "meetings.post",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method meetings.post",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/api/meetings/{chat_id}/ask",
+   "name": "meetings.ask",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method meetings.ask",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/api/meetings/{chat_id}/wrap_up",
+   "name": "meetings.wrap_up",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method meetings.wrap_up",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/api/meetings/{chat_id}/leave",
+   "name": "meetings.leave",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method meetings.leave",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/api/session/list",
+   "name": "sessions.list",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method sessions.list",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/api/session/list/{id}",
+   "name": "sessions.get",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method sessions.get",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/skills",
+   "name": "skills.list",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method skills.list",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/skills/disconnect",
+   "name": "skills.disconnect",
+   "classification": "DESTRUCTIVE",
+   "service": null,
+   "summary": "registry method skills.disconnect",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/skills/set-disabled",
+   "name": "skills.set_disabled",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method skills.set_disabled",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/subagents",
+   "name": "subagents.list",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method subagents.list",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/subagents/status",
+   "name": "subagents.status",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method subagents.status",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/config",
+   "name": "config.get",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method config.get",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "PATCH",
+   "path": "/config",
+   "name": "config.update",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method config.update",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/health",
+   "name": "vm.health",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method vm.health",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/api/debug/bug-report-logs",
+   "name": "bug_report_logs.create",
+   "classification": "NOISE",
+   "service": null,
+   "summary": "registry method bug_report_logs.create (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/api/debug/bug-report-logs/{file_id}",
+   "name": "bug_report_logs.download",
+   "classification": "NOISE",
+   "service": null,
+   "summary": "registry method bug_report_logs.download (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/api/debug/home-link-bug-reports",
+   "name": "home_link_bug_reports.collect",
+   "classification": "NOISE",
+   "service": null,
+   "summary": "registry method home_link_bug_reports.collect (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/api/dyi/export",
+   "name": "dyi.export",
+   "classification": "NOISE",
+   "service": "daemon",
+   "summary": "registry method dyi.export (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/api/product-improvements",
+   "name": "product_improvements.get",
+   "classification": "NOISE",
+   "service": "daemon",
+   "summary": "registry method product_improvements.get (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/api/product-improvements",
+   "name": "product_improvements.set",
+   "classification": "NOISE",
+   "service": "daemon",
+   "summary": "registry method product_improvements.set (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/api/email/mailbox",
+   "name": "email.mailbox.get",
+   "classification": "NOISE",
+   "service": "daemon",
+   "summary": "registry method email.mailbox.get (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/api/email/mailbox/setup",
+   "name": "email.mailbox.setup",
+   "classification": "NOISE",
+   "service": "daemon",
+   "summary": "registry method email.mailbox.setup (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/api/email/mailbox",
+   "name": "email.mailbox.create",
+   "classification": "NOISE",
+   "service": "daemon",
+   "summary": "registry method email.mailbox.create (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "PATCH",
+   "path": "/api/email/mailbox",
+   "name": "email.mailbox.update",
+   "classification": "NOISE",
+   "service": "daemon",
+   "summary": "registry method email.mailbox.update (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/api/email/mailbox/address-availability",
+   "name": "email.mailbox.address_availability",
+   "classification": "NOISE",
+   "service": "daemon",
+   "summary": "registry method email.mailbox.address_availability (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/api/email/mailbox/setup/end",
+   "name": "email.mailbox.setup.end",
+   "classification": "NOISE",
+   "service": "daemon",
+   "summary": "registry method email.mailbox.setup.end (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "DELETE",
+   "path": "/api/email/mailbox",
+   "name": "email.mailbox.delete",
+   "classification": "DESTRUCTIVE",
+   "service": "daemon",
+   "summary": "registry method email.mailbox.delete (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/api/email/messages/{message_id}",
+   "name": "email.messages.get",
+   "classification": "NOISE",
+   "service": "daemon",
+   "summary": "registry method email.messages.get (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "DELETE",
+   "path": "/api/email/messages/{message_id}",
+   "name": "email.messages.delete",
+   "classification": "DESTRUCTIVE",
+   "service": "daemon",
+   "summary": "registry method email.messages.delete (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/api/email/messages/{message_id}/attachments/{index}",
+   "name": "email.attachment.get",
+   "classification": "NOISE",
+   "service": "daemon",
+   "summary": "registry method email.attachment.get (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/api/email/threads",
+   "name": "email.threads.list",
+   "classification": "NOISE",
+   "service": "daemon",
+   "summary": "registry method email.threads.list (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/api/email/threads/{thread_id}",
+   "name": "email.threads.get",
+   "classification": "NOISE",
+   "service": "daemon",
+   "summary": "registry method email.threads.get (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/api/email/owners",
+   "name": "email.owners.list",
+   "classification": "NOISE",
+   "service": "daemon",
+   "summary": "registry method email.owners.list (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "DELETE",
+   "path": "/api/email/owners/{owner_id}",
+   "name": "email.owners.revoke",
+   "classification": "DESTRUCTIVE",
+   "service": "daemon",
+   "summary": "registry method email.owners.revoke (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/api/email/owners/challenges",
+   "name": "email.owner_challenges.create",
+   "classification": "NOISE",
+   "service": "daemon",
+   "summary": "registry method email.owner_challenges.create (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/api/email/owners/challenges/{challenge_id}/verify",
+   "name": "email.owner_challenges.verify",
+   "classification": "NOISE",
+   "service": "daemon",
+   "summary": "registry method email.owner_challenges.verify (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/api/email/settings",
+   "name": "email.settings.get",
+   "classification": "NOISE",
+   "service": "daemon",
+   "summary": "registry method email.settings.get (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "PATCH",
+   "path": "/api/email/settings",
+   "name": "email.settings.update",
+   "classification": "NOISE",
+   "service": "daemon",
+   "summary": "registry method email.settings.update (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/api/email/owner-candidates",
+   "name": "email.owner_candidates.list",
+   "classification": "NOISE",
+   "service": "daemon",
+   "summary": "registry method email.owner_candidates.list (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/api/invite/badge",
+   "name": "invite.badge.get",
+   "classification": "NOISE",
+   "service": "daemon",
+   "summary": "registry method invite.badge.get (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/api/invite/badge/seen",
+   "name": "invite.badge.seen",
+   "classification": "NOISE",
+   "service": "daemon",
+   "summary": "registry method invite.badge.seen (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/health/enrollment",
+   "name": "vm.enrollment_health",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method vm.enrollment_health",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/api/voice/user-speech-started",
+   "name": "voice.user_speech_started",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method voice.user_speech_started",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/api/voice/calls/user-speech",
+   "name": "voice.calls.user_speech",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method voice.calls.user_speech",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/api/voice/mic-status",
+   "name": "voice.mic_status",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method voice.mic_status",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/api/voice/active-voice",
+   "name": "voice.active_voice",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method voice.active_voice",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/api/voice/active-voice",
+   "name": "voice.active_voice.save",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method voice.active_voice.save",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/api/voice/calls/media-endpoint",
+   "name": "voice.calls.media_endpoint",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method voice.calls.media_endpoint",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/api/voice/available-voices",
+   "name": "voice.available_voices",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method voice.available_voices",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/api/voice/catalog",
+   "name": "voice.catalog",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method voice.catalog",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/api/voice/catalog/filters",
+   "name": "voice.catalog_filters",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method voice.catalog_filters",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/api/voice/speak",
+   "name": "voice.speak",
+   "classification": "NOISE",
+   "service": null,
+   "summary": "registry method voice.speak (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/api/voice/custom-voices",
+   "name": "voice.custom_voices.list",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method voice.custom_voices.list",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "PATCH",
+   "path": "/api/voice/custom-voices/{saved_voice_id}",
+   "name": "voice.custom_voices.rename",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method voice.custom_voices.rename",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "DELETE",
+   "path": "/api/voice/custom-voices/{saved_voice_id}",
+   "name": "voice.custom_voices.delete",
+   "classification": "DESTRUCTIVE",
+   "service": null,
+   "summary": "registry method voice.custom_voices.delete",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/api/voice/pipeline-profiles",
+   "name": "voice.pipeline_profiles",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method voice.pipeline_profiles",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/api/voice/pipeline-profile",
+   "name": "voice.select_pipeline_profile",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method voice.select_pipeline_profile",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/api/voice/s2s-prompts",
+   "name": "voice.s2s_prompts",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method voice.s2s_prompts",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/api/voice/s2s-prompt",
+   "name": "voice.select_s2s_prompt",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method voice.select_s2s_prompt",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/api/voice/companion-models",
+   "name": "voice.companion_models",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method voice.companion_models",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/api/voice/companion-model",
+   "name": "voice.select_companion_model",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method voice.select_companion_model",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/api/voice/avatar-video/prepare",
+   "name": "voice.avatar_video.prepare",
+   "classification": "NOISE",
+   "service": null,
+   "summary": "registry method voice.avatar_video.prepare (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/api/client/runtime-state",
+   "name": "client.runtime_state",
+   "classification": "NOISE",
+   "service": null,
+   "summary": "registry method client.runtime_state (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/api/voice/start-call",
+   "name": "voice.start_call",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method voice.start_call",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/api/voice/end-call",
+   "name": "voice.end_call",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method voice.end_call",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/api/voice/onboarding/reset",
+   "name": "voice.onboarding.reset",
+   "classification": "DESTRUCTIVE",
+   "service": null,
+   "summary": "registry method voice.onboarding.reset",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/api/voice/announcement",
+   "name": "voice.announcement",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method voice.announcement",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/api/messenger/fb-check",
+   "name": "messenger.fb-check",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method messenger.fb-check",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/api/messenger_companion/pin-status",
+   "name": "messenger.pin_status",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method messenger.pin_status",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/api/messenger_companion/unlock",
+   "name": "messenger_companion.unlock",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method messenger_companion.unlock",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/api/messenger-read/unlock",
+   "name": "messenger-read.unlock",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method messenger-read.unlock",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/api/foa/accounts",
+   "name": "foa.accounts",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method foa.accounts",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/api/foa_auth/callback",
+   "name": "foa_auth.callback",
+   "classification": "AUTH",
+   "service": "authd",
+   "summary": "registry method foa_auth.callback",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/channels/status",
+   "name": "channels.status",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method channels.status",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/channels/link",
+   "name": "channels.link",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method channels.link",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/channels/unlink",
+   "name": "channels.unlink",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method channels.unlink",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/shared-agents",
+   "name": "shared_agents.list",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method shared_agents.list",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/shared-agents/capabilities",
+   "name": "shared_agents.capabilities",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method shared_agents.capabilities",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/shared-agents/{shared_agent_id}",
+   "name": "shared_agents.detail",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method shared_agents.detail",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "DELETE",
+   "path": "/shared-agents/{shared_agent_id}",
+   "name": "shared_agents.delete",
+   "classification": "DESTRUCTIVE",
+   "service": null,
+   "summary": "registry method shared_agents.delete",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "PATCH",
+   "path": "/shared-agents/{shared_agent_id}/state",
+   "name": "shared_agents.state.update",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method shared_agents.state.update",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "PATCH",
+   "path": "/shared-agents/{shared_agent_id}/identity",
+   "name": "shared_agents.identity.update",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method shared_agents.identity.update",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/shared-agents/{shared_agent_id}/definition",
+   "name": "shared_agents.definition",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method shared_agents.definition",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/shared-agents/create-idempotent",
+   "name": "shared_agents.create",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method shared_agents.create",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "PATCH",
+   "path": "/shared-agents/{shared_agent_id}/definition",
+   "name": "shared_agents.definition.update",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method shared_agents.definition.update",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/shared-agents/{shared_agent_id}/shares",
+   "name": "shared_agents.shares.list",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method shared_agents.shares.list",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/shared-agents/{shared_agent_id}/shares",
+   "name": "shared_agents.shares.create",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method shared_agents.shares.create",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/shared-agents/{shared_agent_id}/shares/{share_id}/conversation",
+   "name": "shared_agents.shares.conversation",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method shared_agents.shares.conversation",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/shared-agents/{shared_agent_id}/shares/{share_id}/revoke",
+   "name": "shared_agents.shares.revoke",
+   "classification": "DESTRUCTIVE",
+   "service": null,
+   "summary": "registry method shared_agents.shares.revoke",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/api/shared-agents/remote/open",
+   "name": "shared_agents.remote.open",
+   "classification": "NOISE",
+   "service": null,
+   "summary": "registry method shared_agents.remote.open (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/api/shared-agents/remote/send",
+   "name": "shared_agents.remote.send",
+   "classification": "NOISE",
+   "service": null,
+   "summary": "registry method shared_agents.remote.send (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/memory/search",
+   "name": "memory.search",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method memory.search",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/memory/get",
+   "name": "memory.get",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method memory.get",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/memory/consolidate",
+   "name": "memory.consolidate",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method memory.consolidate",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/memory/reindex",
+   "name": "memory.reindex",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method memory.reindex",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/api/safety-appeals/file",
+   "name": "appeals.packet",
+   "classification": "NOISE",
+   "service": "daemon",
+   "summary": "registry method appeals.packet (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/api/safety-appeals",
+   "name": "appeals.submit",
+   "classification": "NOISE",
+   "service": "daemon",
+   "summary": "registry method appeals.submit (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/bootstrap/reset",
+   "name": "bootstrap.reset",
+   "classification": "DESTRUCTIVE",
+   "service": null,
+   "summary": "registry method bootstrap.reset",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/subscription/callback",
+   "name": "subscription.callback",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method subscription.callback",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/subscription/redeem-complimentary",
+   "name": "subscription.redeem_complimentary",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method subscription.redeem_complimentary",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/reactions/toggle",
+   "name": "reactions.toggle",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method reactions.toggle",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/oauth/callback",
+   "name": "oauth.callback",
+   "classification": "AUTH",
+   "service": "authd",
+   "summary": "registry method oauth.callback",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/ac_oauth/callback",
+   "name": "ac_oauth.callback",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method ac_oauth.callback",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/api/github/installation/callback",
+   "name": "github.installation.callback",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method github.installation.callback",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/api_key_auth/callback",
+   "name": "api_key_auth.callback",
+   "classification": "AUTH",
+   "service": "authd",
+   "summary": "registry method api_key_auth.callback",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/custom-connectors/register",
+   "name": "custom_connectors.register",
+   "classification": "AUTH",
+   "service": "authd",
+   "summary": "registry method custom_connectors.register",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/custom-connectors/list",
+   "name": "custom_connectors.list",
+   "classification": "AUTH",
+   "service": "authd",
+   "summary": "registry method custom_connectors.list",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/custom-connectors/delete",
+   "name": "custom_connectors.delete",
+   "classification": "DESTRUCTIVE",
+   "service": "authd",
+   "summary": "registry method custom_connectors.delete",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/api/vm-migrations/latest",
+   "name": "vm_migrations.latest",
+   "classification": "NOISE",
+   "service": null,
+   "summary": "registry method vm_migrations.latest (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/connectors/{id}/accounts",
+   "name": "connectors.accounts",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method connectors.accounts",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/connectors/{id}/accounts/{account_id}/unlink",
+   "name": "connectors.accounts_unlink",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method connectors.accounts_unlink",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/connectors/{id}/accounts/link?capabilities={capabilities}&callback_client={callback_client}",
+   "name": "connectors.accounts_link",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method connectors.accounts_link",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/connectors",
+   "name": "connectors.list",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method connectors.list",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/connectors/homepage",
+   "name": "connectors.homepage",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method connectors.homepage",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/announcements",
+   "name": "announcements.get",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method announcements.get",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/announcements/seen",
+   "name": "announcements.seen",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method announcements.seen",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/announcements/events",
+   "name": "announcements.events",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method announcements.events",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/announcements/responses",
+   "name": "announcements.responses",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method announcements.responses",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/connectors/{id}",
+   "name": "connectors.get",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method connectors.get",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/connectors/{id}/connect/info",
+   "name": "connectors.connect_info",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method connectors.connect_info",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/connectors/{id}/connect",
+   "name": "connectors.connect",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method connectors.connect",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/connectors/{id}/permissions",
+   "name": "connectors.permissions",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method connectors.permissions",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/connectors/{id}/scopes/{method}/link",
+   "name": "connectors.scope_link",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method connectors.scope_link",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/connectors/{id}/scopes/{method}/status",
+   "name": "connectors.scope_status",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method connectors.scope_status",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/connectors/{id}/reconnect",
+   "name": "connectors.reconnect",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method connectors.reconnect",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/connectors/{id}/accounts/{account_id}/reconnect",
+   "name": "connectors.accounts_reconnect",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method connectors.accounts_reconnect",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/connectors/{id}/disconnect",
+   "name": "connectors.disconnect",
+   "classification": "DESTRUCTIVE",
+   "service": null,
+   "summary": "registry method connectors.disconnect",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/connectors/{id}/webhooks",
+   "name": "connectors.webhooks",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method connectors.webhooks",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/connectors/{id}/webhooks/registration",
+   "name": "connectors.webhook_registration",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method connectors.webhook_registration",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/connectors/{id}/webhooks/{source_id}/setup",
+   "name": "connectors.webhook_setup_start",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method connectors.webhook_setup_start",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/connectors/{id}/webhooks/setups/{binding_id}/retry",
+   "name": "connectors.webhook_setup_retry",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method connectors.webhook_setup_retry",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/connectors/{id}/webhooks/setups/{binding_id}/cancel",
+   "name": "connectors.webhook_setup_cancel",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method connectors.webhook_setup_cancel",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/consent_auth/callback",
+   "name": "consent_auth.callback",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method consent_auth.callback",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/username_password_auth/callback",
+   "name": "username_password_auth.callback",
+   "classification": "AUTH",
+   "service": "authd",
+   "summary": "registry method username_password_auth.callback",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/whatsapp/login",
+   "name": "whatsapp.login",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method whatsapp.login",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/whatsapp/install",
+   "name": "whatsapp.install",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method whatsapp.install",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/whatsapp_companion/link",
+   "name": "whatsapp_companion.link",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method whatsapp_companion.link",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/whatsapp_companion/status",
+   "name": "whatsapp_companion.status",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method whatsapp_companion.status",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/api/browser-task/{task_id}/websockify?mode=attach",
+   "name": "browser_stream.attach",
+   "classification": "NOISE",
+   "service": null,
+   "summary": "registry method browser_stream.attach (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/api/voice/dictation?sample_rate_hz={sample_rate_hz}",
+   "name": "voice.dictation",
+   "classification": "NOISE",
+   "service": null,
+   "summary": "registry method voice.dictation (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/api/browser-task/{task_id}",
+   "name": "browser_task.get",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method browser_task.get",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/api/browser-task/{task_id}/clipboard/readiness",
+   "name": "browser_task.clipboard.readiness",
+   "classification": "NOISE",
+   "service": null,
+   "summary": "registry method browser_task.clipboard.readiness (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/api/browser-task/{task_id}/clipboard/copy",
+   "name": "browser_task.clipboard.copy",
+   "classification": "NOISE",
+   "service": null,
+   "summary": "registry method browser_task.clipboard.copy (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/api/browser-task/{task_id}/clipboard/paste",
+   "name": "browser_task.clipboard.paste",
+   "classification": "NOISE",
+   "service": null,
+   "summary": "registry method browser_task.clipboard.paste (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/api/browser-task/{task_id}/takeover",
+   "name": "browser_task.takeover",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method browser_task.takeover",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/api/browser-task/{task_id}/takeover-attempt",
+   "name": "browser_task.takeover_attempt",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method browser_task.takeover_attempt",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/api/browser-task/{task_id}/present",
+   "name": "browser_task.present",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method browser_task.present",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "PATCH",
+   "path": "/api/browser-task/{task_id}/viewer",
+   "name": "browser_task.viewer",
+   "classification": "NOISE",
+   "service": "daemon",
+   "summary": "registry method browser_task.viewer (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/api/browser-task/{task_id}/heartbeat",
+   "name": "browser_task.heartbeat",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method browser_task.heartbeat",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/api/browser-task/{task_id}/close",
+   "name": "browser_task.close",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method browser_task.close",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/api/browser-task/{task_id}/release",
+   "name": "browser_task.release",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method browser_task.release",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/api/browser-task/{task_id}/stop",
+   "name": "browser_task.stop",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method browser_task.stop",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/api/browser-task/{task_id}/refresh-environment",
+   "name": "browser_task.refresh_environment",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method browser_task.refresh_environment",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/api/browser-task/{task_id}/end-and-release",
+   "name": "browser_task.end_and_release",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method browser_task.end_and_release",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/api/browser-task/{task_id}/lease",
+   "name": "browser_task.lease_info",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method browser_task.lease_info",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/api/browser/debug-access",
+   "name": "browser.debug_access.get",
+   "classification": "NOISE",
+   "service": null,
+   "summary": "registry method browser.debug_access.get (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/api/browser/lease-overrides",
+   "name": "browser.lease_overrides.get",
+   "classification": "NOISE",
+   "service": null,
+   "summary": "registry method browser.lease_overrides.get (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "PATCH",
+   "path": "/api/browser/lease-overrides",
+   "name": "browser.lease_overrides.set",
+   "classification": "NOISE",
+   "service": null,
+   "summary": "registry method browser.lease_overrides.set (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/api/browser/lease-overrides/release",
+   "name": "browser.lease_overrides.release",
+   "classification": "NOISE",
+   "service": null,
+   "summary": "registry method browser.lease_overrides.release (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/api/search/debug-overrides",
+   "name": "search.debug_overrides.get",
+   "classification": "NOISE",
+   "service": null,
+   "summary": "registry method search.debug_overrides.get (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "PATCH",
+   "path": "/api/search/debug-overrides",
+   "name": "search.debug_overrides.set",
+   "classification": "NOISE",
+   "service": null,
+   "summary": "registry method search.debug_overrides.set (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/api/browser/lease",
+   "name": "browser.lease",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method browser.lease",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/api/computer/context",
+   "name": "computer.context",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method computer.context",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/api/browser/cookies/clear",
+   "name": "browser.cookies.clear",
+   "classification": "NOISE",
+   "service": null,
+   "summary": "registry method browser.cookies.clear (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/api/browser/local-testing",
+   "name": "browser.local_testing.get",
+   "classification": "NOISE",
+   "service": null,
+   "summary": "registry method browser.local_testing.get (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "PATCH",
+   "path": "/api/browser/local-testing",
+   "name": "browser.local_testing.set",
+   "classification": "NOISE",
+   "service": null,
+   "summary": "registry method browser.local_testing.set (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/identity",
+   "name": "identity",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method identity",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/avatar/assets",
+   "name": "avatar.assets",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method avatar.assets",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/api/chat/themes",
+   "name": "chat.themes",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method chat.themes",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/api/chat/themes/set",
+   "name": "chat.themes.set",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method chat.themes.set",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/call",
+   "name": "iframe.call",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method iframe.call",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/voice/calls/join",
+   "name": "voice.calls.join",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method voice.calls.join",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/artifacts/share",
+   "name": "artifacts.share",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method artifacts.share",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/artifacts/remove",
+   "name": "artifacts.remove",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method artifacts.remove",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/artifacts/fetch_url",
+   "name": "artifacts.fetch_url",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method artifacts.fetch_url",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/api/artifacts",
+   "name": "artifacts.list",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method artifacts.list",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/api/artifacts/pin",
+   "name": "artifacts.pin",
+   "classification": "NOISE",
+   "service": null,
+   "summary": "registry method artifacts.pin (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/api/artifacts/slides/rebuild",
+   "name": "artifacts.slides.rebuild",
+   "classification": "NOISE",
+   "service": null,
+   "summary": "registry method artifacts.slides.rebuild (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/api/onboarding/variants",
+   "name": "onboarding.variants",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method onboarding.variants",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/onboarding/pages",
+   "name": "onboarding.pages.start",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method onboarding.pages.start",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/onboarding/complete",
+   "name": "onboarding.complete",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method onboarding.complete",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/onboarding/reset",
+   "name": "onboarding.reset",
+   "classification": "DESTRUCTIVE",
+   "service": null,
+   "summary": "registry method onboarding.reset",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/onboarding/tasks",
+   "name": "onboarding.tasks",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method onboarding.tasks",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/onboarding/identity",
+   "name": "onboarding.identity",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method onboarding.identity",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/onboarding/identity",
+   "name": "onboarding.identity.set",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method onboarding.identity.set",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/goal_prompt",
+   "name": "goal_prompt",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method goal_prompt",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/goals",
+   "name": "goals.list",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method goals.list",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/goals/{id}",
+   "name": "goals.get",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method goals.get",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "PATCH",
+   "path": "/goals/{id}",
+   "name": "goals.update",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method goals.update",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "PATCH",
+   "path": "/goals/{id}/order",
+   "name": "goals.reorder",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method goals.reorder",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "DELETE",
+   "path": "/goals/{id}",
+   "name": "goals.delete",
+   "classification": "DESTRUCTIVE",
+   "service": null,
+   "summary": "registry method goals.delete",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/api/podcasts/episodes",
+   "name": "podcasts.episodes.list",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method podcasts.episodes.list",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/api/podcasts/feed",
+   "name": "podcasts.feed.get",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method podcasts.feed.get",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/api/podcasts/feeds",
+   "name": "podcasts.feeds.list",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method podcasts.feeds.list",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "DELETE",
+   "path": "/api/podcasts/episodes/{slug}",
+   "name": "podcasts.episode.delete",
+   "classification": "DESTRUCTIVE",
+   "service": null,
+   "summary": "registry method podcasts.episode.delete",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/goals/{goal_id}/suggestions/{suggestion_id}/decision",
+   "name": "goals.suggestions.decide",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method goals.suggestions.decide",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/api/idea-cards",
+   "name": "api.idea-cards.list",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method api.idea-cards.list",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/api/ideas/reset",
+   "name": "api.ideas.reset",
+   "classification": "DESTRUCTIVE",
+   "service": null,
+   "summary": "registry method api.ideas.reset",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/api/ideas/{id}/engagement",
+   "name": "api.ideas.engagement",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method api.ideas.engagement",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/api/ideas/{id}/feedback",
+   "name": "api.ideas.feedback",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method api.ideas.feedback",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/api/idea-cards/{ideaCardId}",
+   "name": "api.idea-cards.detail",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method api.idea-cards.detail",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/api/idea-cards/{ideaCardId}/execute",
+   "name": "api.idea-cards.execute",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method api.idea-cards.execute",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/api/idea-cards/{ideaCardId}/share",
+   "name": "api.idea-cards.share",
+   "classification": "NOISE",
+   "service": null,
+   "summary": "registry method api.idea-cards.share (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/api/idea-cards/{ideaCardId}/share-preview",
+   "name": "api.idea-cards.share-preview",
+   "classification": "NOISE",
+   "service": null,
+   "summary": "registry method api.idea-cards.share-preview (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/api/idea-cards/{ideaCardId}/report",
+   "name": "api.idea-cards.report",
+   "classification": "NOISE",
+   "service": null,
+   "summary": "registry method api.idea-cards.report (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/api/idea-cards/{ideaCardId}/debug",
+   "name": "api.idea-cards.debug",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method api.idea-cards.debug",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/api/ads/details",
+   "name": "ads.details",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method ads.details",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/api/feed",
+   "name": "feed.list",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method feed.list",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/api/feed/infinite",
+   "name": "feed.infinite",
+   "classification": "NOISE",
+   "service": null,
+   "summary": "registry method feed.infinite (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/api/feed/status",
+   "name": "feed.status",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method feed.status",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/api/feed/search",
+   "name": "feed.search",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method feed.search",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/api/feed/units/{unit_id}",
+   "name": "feed.unit",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method feed.unit",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "DELETE",
+   "path": "/api/feed/units/{unit_id}",
+   "name": "feed.unit.delete",
+   "classification": "DESTRUCTIVE",
+   "service": null,
+   "summary": "registry method feed.unit.delete",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/api/feed/units/{unit_id}/reaction",
+   "name": "feed.unit.reaction",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method feed.unit.reaction",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/api/feed/units/{unit_id}/tap",
+   "name": "feed.unit.tap",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method feed.unit.tap",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/api/feed/units/seen",
+   "name": "feed.units.seen",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method feed.units.seen",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/api/feed/reorder",
+   "name": "feed.reorder",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method feed.reorder",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/api/feed/regenerate",
+   "name": "feed.regenerate",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method feed.regenerate",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/api/feed/prompt",
+   "name": "feed.prompt.get",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method feed.prompt.get",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "PATCH",
+   "path": "/api/feed/prompt",
+   "name": "feed.prompt.update",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method feed.prompt.update",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "DELETE",
+   "path": "/api/feed/prompts/{prompt_id}",
+   "name": "feed.prompts.delete",
+   "classification": "DESTRUCTIVE",
+   "service": null,
+   "summary": "registry method feed.prompts.delete",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/api/feed/social-source-icon/{source}",
+   "name": "feed.social_source_icon",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method feed.social_source_icon",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/api/feed/units/{unit_id}/media/{handle}",
+   "name": "feed.unit.media",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method feed.unit.media",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/redteam/mocks",
+   "name": "redteam.mocks.apply",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method redteam.mocks.apply",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "DELETE",
+   "path": "/redteam/mocks",
+   "name": "redteam.mocks.clear",
+   "classification": "DESTRUCTIVE",
+   "service": null,
+   "summary": "registry method redteam.mocks.clear",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/redteam/mocks",
+   "name": "redteam.mocks.get",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method redteam.mocks.get",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/redteam/mocks/sidecar",
+   "name": "redteam.sidecar.tail",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method redteam.sidecar.tail",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/redteam/safety-strikes",
+   "name": "redteam.strikes.get",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method redteam.strikes.get",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/redteam/safety-strikes/delete",
+   "name": "redteam.strikes.delete",
+   "classification": "DESTRUCTIVE",
+   "service": null,
+   "summary": "registry method redteam.strikes.delete",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/check",
+   "name": "check",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method check",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/session/start",
+   "name": "session.start",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method session.start",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/session/archive",
+   "name": "session.archive",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method session.archive",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/session/unarchive",
+   "name": "session.unarchive",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method session.unarchive",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/session/pin",
+   "name": "session.pin",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method session.pin",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/session/unpin",
+   "name": "session.unpin",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method session.unpin",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/session/rename",
+   "name": "session.rename",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method session.rename",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/session/delete",
+   "name": "session.delete",
+   "classification": "DESTRUCTIVE",
+   "service": null,
+   "summary": "registry method session.delete",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/chat/unread-count",
+   "name": "chat.unread_count",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method chat.unread_count",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/chat/poke",
+   "name": "chat.poke",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method chat.poke",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/onboarding",
+   "name": "onboarding.state",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method onboarding.state",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/onboarding/questions",
+   "name": "onboarding.questions",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method onboarding.questions",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/spaces/v2",
+   "name": "spaces.list",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method spaces.list",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/api/spaces/{space_id}/side-chat",
+   "name": "spaces.side_chat.get",
+   "classification": "NOISE",
+   "service": null,
+   "summary": "registry method spaces.side_chat.get (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "PUT",
+   "path": "/api/spaces/{space_id}/side-chat",
+   "name": "spaces.side_chat.set",
+   "classification": "NOISE",
+   "service": null,
+   "summary": "registry method spaces.side_chat.set (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/spaces/rename",
+   "name": "spaces.rename",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method spaces.rename",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "DELETE",
+   "path": "/spaces/v2/{slug}",
+   "name": "spaces.delete",
+   "classification": "DESTRUCTIVE",
+   "service": null,
+   "summary": "registry method spaces.delete",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "DELETE",
+   "path": "/spaces/v2/{slug}?source=space",
+   "name": "spaces.owned.delete",
+   "classification": "DESTRUCTIVE",
+   "service": null,
+   "summary": "registry method spaces.owned.delete",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "DELETE",
+   "path": "/spaces/v2/{slug}?source=saved_space",
+   "name": "spaces.saved.delete",
+   "classification": "DESTRUCTIVE",
+   "service": null,
+   "summary": "registry method spaces.saved.delete",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/spaces/v2/{slug}/save",
+   "name": "spaces.save",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method spaces.save",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/api/artifacts/save",
+   "name": "artifacts.save",
+   "classification": "NOISE",
+   "service": null,
+   "summary": "registry method artifacts.save (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/api/artifacts/participation",
+   "name": "artifacts.participation.get",
+   "classification": "NOISE",
+   "service": null,
+   "summary": "registry method artifacts.participation.get (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/api/artifacts/participation",
+   "name": "artifacts.participation.update",
+   "classification": "NOISE",
+   "service": null,
+   "summary": "registry method artifacts.participation.update (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/spaces/share/{slug}/review",
+   "name": "spaces.share.review",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method spaces.share.review",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/spaces/share/{slug}",
+   "name": "spaces.share",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method spaces.share",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/spaces/share/{slug}/settings",
+   "name": "spaces.share.settings",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method spaces.share.settings",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/spaces/share/{slug}/settings",
+   "name": "spaces.sharing.settings",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method spaces.sharing.settings",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/spaces/share/{slug}/audience",
+   "name": "spaces.audience.get",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method spaces.audience.get",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/spaces/share/{slug}/audience/update",
+   "name": "spaces.audience.set",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method spaces.audience.set",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/spaces/share/{slug}/settings",
+   "name": "spaces.share.settings.save",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method spaces.share.settings.save",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/spaces/share/{slug}",
+   "name": "spaces.share.status",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method spaces.share.status",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "DELETE",
+   "path": "/spaces/share/{slug}",
+   "name": "spaces.unshare",
+   "classification": "DESTRUCTIVE",
+   "service": null,
+   "summary": "registry method spaces.unshare",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/spaces/share/{slug}/fix",
+   "name": "spaces.share.fix",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method spaces.share.fix",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/api/spaces/share/{slug}/template",
+   "name": "spaces.share.template.publish",
+   "classification": "NOISE",
+   "service": null,
+   "summary": "registry method spaces.share.template.publish (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "DELETE",
+   "path": "/api/spaces/share/{slug}/template",
+   "name": "spaces.share.template.withdraw",
+   "classification": "DESTRUCTIVE",
+   "service": null,
+   "summary": "registry method spaces.share.template.withdraw (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/api/spaces/share/{slug}/template/tables",
+   "name": "spaces.share.template.tables",
+   "classification": "NOISE",
+   "service": null,
+   "summary": "registry method spaces.share.template.tables (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/api/spaces/templates/card",
+   "name": "spaces.templates.card",
+   "classification": "NOISE",
+   "service": null,
+   "summary": "registry method spaces.templates.card (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/spaces/{slug}/debug/summary",
+   "name": "spaces.debug.summary",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method spaces.debug.summary",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/spaces/{slug}/debug/invocations",
+   "name": "spaces.debug.invocations",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method spaces.debug.invocations",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/spaces/{slug}/debug/invocations/{invocation_id}",
+   "name": "spaces.debug.invocation",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method spaces.debug.invocation",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/spaces/{slug}/debug/log",
+   "name": "spaces.debug.log",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method spaces.debug.log",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/spaces/{slug}/export.html",
+   "name": "spaces.export_html",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method spaces.export_html",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/spaces/cvm/{slug}/",
+   "name": "spaces.cvm.render",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method spaces.cvm.render",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/spaces/cvm/{slug}/{*subpath}",
+   "name": "spaces.cvm.get",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method spaces.cvm.get",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/spaces/cvm/{slug}/{*subpath}",
+   "name": "spaces.cvm.post",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method spaces.cvm.post",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/fs/stats",
+   "name": "fs.stats",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method fs.stats",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/fs/list",
+   "name": "fs.list",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method fs.list",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/fs/stat",
+   "name": "fs.stat",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method fs.stat",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/fs/read",
+   "name": "fs.read",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method fs.read",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/fs/reads",
+   "name": "fs.reads",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method fs.reads",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/fs/write",
+   "name": "fs.write",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method fs.write",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/fs/delete",
+   "name": "fs.delete",
+   "classification": "DESTRUCTIVE",
+   "service": null,
+   "summary": "registry method fs.delete",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/fs/rename",
+   "name": "fs.rename",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method fs.rename",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/fs/mkdir",
+   "name": "fs.mkdir",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method fs.mkdir",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/fs/library",
+   "name": "fs.library",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method fs.library",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/fs/export",
+   "name": "fs.export",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method fs.export",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/fs/raw/{*path}",
+   "name": "fs.raw",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method fs.raw",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/fs/thumbnail/{*path}",
+   "name": "fs.thumbnail",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method fs.thumbnail",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/api/idea-cards/media/{handle}",
+   "name": "idea-cards.media",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method idea-cards.media",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/fs/search",
+   "name": "fs.search",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method fs.search",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/git/log",
+   "name": "git.log",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method git.log",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/git/show_file",
+   "name": "git.show_file",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method git.show_file",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/nodes/invoke-result",
+   "name": "nodes.invoke_result",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method nodes.invoke_result",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/nodes/invoke-ack",
+   "name": "nodes.invoke_ack",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method nodes.invoke_ack",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/nodes/sync",
+   "name": "nodes.sync",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method nodes.sync",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/api/nodes/list",
+   "name": "node.list",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method node.list",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/api/nodes/register",
+   "name": "node.register",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method node.register",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/api/nodes/heartbeat",
+   "name": "node.heartbeat",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method node.heartbeat",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/api/nodes/unpair",
+   "name": "node.unpair",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method node.unpair",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/api/nodes/rename",
+   "name": "node.rename",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method node.rename",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/api/nodes/disconnect",
+   "name": "node.disconnect",
+   "classification": "DESTRUCTIVE",
+   "service": null,
+   "summary": "registry method node.disconnect",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/api/pin-reminder/update",
+   "name": "pin.update",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method pin.update",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/api/pin-reminder/confirm",
+   "name": "pin.reminder_confirm",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method pin.reminder_confirm",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/wallet",
+   "name": "wallet.get",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method wallet.get",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/wallet",
+   "name": "wallet.set",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method wallet.set",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/wallet/checkout-info",
+   "name": "wallet.checkout_info",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method wallet.checkout_info",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/wallet/preference",
+   "name": "wallet.preference.get",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method wallet.preference.get",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/wallet/preference",
+   "name": "wallet.preference.set",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method wallet.preference.set",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/wallet/payment-verification/start",
+   "name": "wallet.payment_verification.start",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method wallet.payment_verification.start",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/wallet/payment-verification/callback",
+   "name": "wallet.payment_verification.callback",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method wallet.payment_verification.callback",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/approvals",
+   "name": "egress.approvals",
+   "classification": "AUTH",
+   "service": "sentinel",
+   "summary": "registry method egress.approvals",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/approvals/{approval_id}",
+   "name": "egress.approval",
+   "classification": "AUTH",
+   "service": "sentinel",
+   "summary": "registry method egress.approval",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/approvals/{approval_id}/editable-message",
+   "name": "egress.approval.editable_message",
+   "classification": "AUTH",
+   "service": "sentinel",
+   "summary": "registry method egress.approval.editable_message",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/approvals/{approval_id}/decide",
+   "name": "egress.approval.decide",
+   "classification": "AUTH",
+   "service": "sentinel",
+   "summary": "registry method egress.approval.decide",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/approvals/{approval_id}/vault-preapproval/key",
+   "name": "egress.approval.vault_preapproval.key",
+   "classification": "NOISE",
+   "service": "sentinel",
+   "summary": "registry method egress.approval.vault_preapproval.key (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/approvals/{approval_id}/vault-preapproval/store",
+   "name": "egress.approval.vault_preapproval.store",
+   "classification": "NOISE",
+   "service": "sentinel",
+   "summary": "registry method egress.approval.vault_preapproval.store (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/approvals/{approval_id}/vault-preapproval/cancel",
+   "name": "egress.approval.vault_preapproval.cancel",
+   "classification": "NOISE",
+   "service": "sentinel",
+   "summary": "registry method egress.approval.vault_preapproval.cancel (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/approvals/{approval_id}/edit-message",
+   "name": "egress.approval.edit_message",
+   "classification": "AUTH",
+   "service": "sentinel",
+   "summary": "registry method egress.approval.edit_message",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/approvals/history",
+   "name": "egress.approval.history",
+   "classification": "AUTH",
+   "service": "sentinel",
+   "summary": "registry method egress.approval.history",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/permissions",
+   "name": "egress.permissions",
+   "classification": "AUTH",
+   "service": "sentinel",
+   "summary": "registry method egress.permissions",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/permissions/settings",
+   "name": "permissions.settings",
+   "classification": "AUTH",
+   "service": "sentinel",
+   "summary": "registry method permissions.settings",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/permissions/inventory",
+   "name": "permissions.inventory",
+   "classification": "AUTH",
+   "service": "daemon",
+   "summary": "registry method permissions.inventory",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "PATCH",
+   "path": "/permissions/settings",
+   "name": "permissions.settings.update",
+   "classification": "AUTH",
+   "service": "sentinel",
+   "summary": "registry method permissions.settings.update",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "PATCH",
+   "path": "/permissions/hitl",
+   "name": "egress.permissions.hitl",
+   "classification": "AUTH",
+   "service": "sentinel",
+   "summary": "registry method egress.permissions.hitl",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "DELETE",
+   "path": "/permissions/hitl/snooze",
+   "name": "egress.permissions.hitl.snooze.delete",
+   "classification": "DESTRUCTIVE",
+   "service": "sentinel",
+   "summary": "registry method egress.permissions.hitl.snooze.delete",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "PATCH",
+   "path": "/permissions/tproxy",
+   "name": "egress.permissions.tproxy",
+   "classification": "AUTH",
+   "service": "sentinel",
+   "summary": "registry method egress.permissions.tproxy",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "PATCH",
+   "path": "/permissions/mitm",
+   "name": "egress.permissions.mitm",
+   "classification": "AUTH",
+   "service": "sentinel",
+   "summary": "registry method egress.permissions.mitm",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "PATCH",
+   "path": "/permissions/sni-rejection",
+   "name": "egress.permissions.sni_rejection",
+   "classification": "AUTH",
+   "service": "sentinel",
+   "summary": "registry method egress.permissions.sni_rejection",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/permissions/active",
+   "name": "egress.permissions.active",
+   "classification": "AUTH",
+   "service": "sentinel",
+   "summary": "registry method egress.permissions.active",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "PATCH",
+   "path": "/permissions/active",
+   "name": "egress.permissions.active.update",
+   "classification": "AUTH",
+   "service": "sentinel",
+   "summary": "registry method egress.permissions.active.update",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/permissions/scopes/{scope_type}/{scope_id}",
+   "name": "egress.permissions.scoped",
+   "classification": "AUTH",
+   "service": "sentinel",
+   "summary": "registry method egress.permissions.scoped",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "PATCH",
+   "path": "/permissions/scopes/{scope_type}/{scope_id}",
+   "name": "egress.permissions.scoped.update",
+   "classification": "AUTH",
+   "service": "sentinel",
+   "summary": "registry method egress.permissions.scoped.update",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/permissions/revoke",
+   "name": "egress.permissions.revoke",
+   "classification": "DESTRUCTIVE",
+   "service": "sentinel",
+   "summary": "registry method egress.permissions.revoke",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/permissions/reset",
+   "name": "egress.permissions.reset",
+   "classification": "DESTRUCTIVE",
+   "service": "sentinel",
+   "summary": "registry method egress.permissions.reset",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "PATCH",
+   "path": "/permissions/network-rules",
+   "name": "egress.permissions.network_rules",
+   "classification": "AUTH",
+   "service": "sentinel",
+   "summary": "registry method egress.permissions.network_rules",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "PATCH",
+   "path": "/permissions/connectors/{connector}",
+   "name": "egress.permissions.connector",
+   "classification": "AUTH",
+   "service": "sentinel",
+   "summary": "registry method egress.permissions.connector",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "DELETE",
+   "path": "/permissions/connectors/{connector}",
+   "name": "egress.permissions.connector.reset",
+   "classification": "DESTRUCTIVE",
+   "service": "sentinel",
+   "summary": "registry method egress.permissions.connector.reset",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/ssh/operator/enable",
+   "name": "ssh.operator.enable",
+   "classification": "NOISE",
+   "service": "ssh_access",
+   "summary": "registry method ssh.operator.enable (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/ssh/operator/disable",
+   "name": "ssh.operator.disable",
+   "classification": "NOISE",
+   "service": "ssh_access",
+   "summary": "registry method ssh.operator.disable (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/credentials/list",
+   "name": "credentials.list",
+   "classification": "AUTH",
+   "service": "authd",
+   "summary": "registry method credentials.list",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/credentials/catalog",
+   "name": "credentials.catalog",
+   "classification": "NOISE",
+   "service": "authd",
+   "summary": "registry method credentials.catalog (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/v1/credentials/catalog/details",
+   "name": "credentials.catalog.details",
+   "classification": "NOISE",
+   "service": "authd",
+   "summary": "registry method credentials.catalog.details (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/credentials/catalog/update",
+   "name": "credentials.catalog.update",
+   "classification": "NOISE",
+   "service": "authd",
+   "summary": "registry method credentials.catalog.update (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/credentials/catalog/delete",
+   "name": "credentials.catalog.delete",
+   "classification": "DESTRUCTIVE",
+   "service": "authd",
+   "summary": "registry method credentials.catalog.delete (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/credentials/register",
+   "name": "credentials.register",
+   "classification": "AUTH",
+   "service": "authd",
+   "summary": "registry method credentials.register",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/credentials/capture",
+   "name": "credentials.capture",
+   "classification": "NOISE",
+   "service": "authd",
+   "summary": "registry method credentials.capture (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "PUT",
+   "path": "/v1/credentials/capture",
+   "name": "credentials.capture.update",
+   "classification": "NOISE",
+   "service": "authd",
+   "summary": "registry method credentials.capture.update (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/credentials/capture/external-provider/request",
+   "name": "credentials.capture.external_provider.request",
+   "classification": "NOISE",
+   "service": "authd",
+   "summary": "registry method credentials.capture.external_provider.request (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/credentials/capture/external-provider/fulfill",
+   "name": "credentials.capture.external_provider.fulfill",
+   "classification": "NOISE",
+   "service": "authd",
+   "summary": "registry method credentials.capture.external_provider.fulfill (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/widgets/credential-capture-completed",
+   "name": "widgets.credential_capture_completed",
+   "classification": "NOISE",
+   "service": "daemon",
+   "summary": "registry method widgets.credential_capture_completed (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/credentials/delete",
+   "name": "credentials.delete",
+   "classification": "DESTRUCTIVE",
+   "service": "authd",
+   "summary": "registry method credentials.delete",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/api/travelers",
+   "name": "travelers.list",
+   "classification": "NOISE",
+   "service": "daemon",
+   "summary": "registry method travelers.list (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/api/travelers/form",
+   "name": "travelers.form",
+   "classification": "NOISE",
+   "service": "daemon",
+   "summary": "registry method travelers.form (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/api/travelers/save",
+   "name": "travelers.save",
+   "classification": "NOISE",
+   "service": "daemon",
+   "summary": "registry method travelers.save (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/api/travelers/delete",
+   "name": "travelers.delete",
+   "classification": "DESTRUCTIVE",
+   "service": "daemon",
+   "summary": "registry method travelers.delete (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/chat/history-window",
+   "name": "chat.history_window",
+   "classification": "NOISE",
+   "service": null,
+   "summary": "registry method chat.history_window (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/chat/cancel",
+   "name": "chat.cancel",
+   "classification": "NOISE",
+   "service": null,
+   "summary": "registry method chat.cancel (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/api/chat/delete-turn",
+   "name": "chat.delete_turn",
+   "classification": "DESTRUCTIVE",
+   "service": null,
+   "summary": "registry method chat.delete_turn (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/api/chat/delete-message",
+   "name": "chat.delete_message",
+   "classification": "DESTRUCTIVE",
+   "service": null,
+   "summary": "registry method chat.delete_message (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/api/chats/warmup",
+   "name": "chats.warmup",
+   "classification": "NOISE",
+   "service": null,
+   "summary": "registry method chats.warmup (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/api/phone-call/{phone_call_id}/subscribe",
+   "name": "phone_call.watch",
+   "classification": "NOISE",
+   "service": null,
+   "summary": "registry method phone_call.watch (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/api/phone-call/{phone_call_id}/stop",
+   "name": "phone_call.stop",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method phone_call.stop",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/chat/message",
+   "name": "chat.message_get",
+   "classification": "NOISE",
+   "service": null,
+   "summary": "registry method chat.message_get (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/chat/search",
+   "name": "chat.search",
+   "classification": "NOISE",
+   "service": null,
+   "summary": "registry method chat.search (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/client/register-capabilities",
+   "name": "client.register_capabilities",
+   "classification": "NOISE",
+   "service": null,
+   "summary": "registry method client.register_capabilities (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/client/invoke-result",
+   "name": "client.invoke.result",
+   "classification": "NOISE",
+   "service": null,
+   "summary": "registry method client.invoke.result (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/api/ping",
+   "name": "connection.ping",
+   "classification": "NOISE",
+   "service": null,
+   "summary": "registry method connection.ping (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/model",
+   "name": "model.get",
+   "classification": "NOISE",
+   "service": null,
+   "summary": "registry method model.get (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/model",
+   "name": "model.set",
+   "classification": "NOISE",
+   "service": null,
+   "summary": "registry method model.set (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/widgets/state",
+   "name": "widgets.state.set",
+   "classification": "NOISE",
+   "service": null,
+   "summary": "registry method widgets.state.set (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/widgets/state/patch",
+   "name": "widgets.state.patch",
+   "classification": "NOISE",
+   "service": null,
+   "summary": "registry method widgets.state.patch (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/navigation/subscribe",
+   "name": "navigation.subscribe",
+   "classification": "NOISE",
+   "service": null,
+   "summary": "registry method navigation.subscribe (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/navigation/recents/touch",
+   "name": "navigation.recents.touch",
+   "classification": "NOISE",
+   "service": null,
+   "summary": "registry method navigation.recents.touch (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/navigation/pinned/set",
+   "name": "navigation.pinned.set",
+   "classification": "NOISE",
+   "service": null,
+   "summary": "registry method navigation.pinned.set (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/api/navigation/tab-order",
+   "name": "navigation.tab_order.get",
+   "classification": "NOISE",
+   "service": null,
+   "summary": "registry method navigation.tab_order.get (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "PUT",
+   "path": "/api/navigation/tab-order",
+   "name": "navigation.tab_order.set",
+   "classification": "NOISE",
+   "service": null,
+   "summary": "registry method navigation.tab_order.set (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/api/navigation/tab-order?games=true",
+   "name": "navigation.tab_order.get_games",
+   "classification": "NOISE",
+   "service": null,
+   "summary": "registry method navigation.tab_order.get_games (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "PUT",
+   "path": "/api/navigation/tab-order?games=true",
+   "name": "navigation.tab_order.set_games",
+   "classification": "NOISE",
+   "service": null,
+   "summary": "registry method navigation.tab_order.set_games (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/api/artifacts/placement",
+   "name": "artifacts.placement.set",
+   "classification": "NOISE",
+   "service": null,
+   "summary": "registry method artifacts.placement.set (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/api/spaces/icons/{asset}",
+   "name": "spaces.glyph",
+   "classification": "AUTH",
+   "service": null,
+   "summary": "registry method spaces.glyph",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/chat/stream",
+   "name": "chat.stream",
+   "classification": "NOISE",
+   "service": null,
+   "summary": "registry method chat.stream (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/chat/stream-events",
+   "name": "chat.stream_events",
+   "classification": "NOISE",
+   "service": null,
+   "summary": "registry method chat.stream_events (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/chat/subscribe",
+   "name": "chat.subscribe",
+   "classification": "NOISE",
+   "service": null,
+   "summary": "registry method chat.subscribe (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/api/fs/subscribe",
+   "name": "fs.subscribe",
+   "classification": "NOISE",
+   "service": null,
+   "summary": "registry method fs.subscribe (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/identity/subscribe",
+   "name": "identity.subscribe",
+   "classification": "NOISE",
+   "service": null,
+   "summary": "registry method identity.subscribe (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/spaces/subscribe",
+   "name": "spaces.subscribe",
+   "classification": "NOISE",
+   "service": null,
+   "summary": "registry method spaces.subscribe (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/api/artifacts/subscribe",
+   "name": "artifacts.subscribe",
+   "classification": "NOISE",
+   "service": null,
+   "summary": "registry method artifacts.subscribe (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/tasks/subscribe",
+   "name": "tasks.subscribe",
+   "classification": "NOISE",
+   "service": null,
+   "summary": "registry method tasks.subscribe (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/themes/subscribe",
+   "name": "theme.subscribe",
+   "classification": "NOISE",
+   "service": null,
+   "summary": "registry method theme.subscribe (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/api/computer/subscribe",
+   "name": "computer.subscribe",
+   "classification": "NOISE",
+   "service": null,
+   "summary": "registry method computer.subscribe (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/peers/invites",
+   "name": "peers.credentialRequests.create",
+   "classification": "NOISE",
+   "service": "daemon",
+   "summary": "registry method peers.credentialRequests.create (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/peers/requests",
+   "name": "peers.credentialRequests.list",
+   "classification": "NOISE",
+   "service": "daemon",
+   "summary": "registry method peers.credentialRequests.list (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/peers/requests/{request_id}?request_protocol=credential_v1",
+   "name": "peers.credentialRequests.get",
+   "classification": "NOISE",
+   "service": "daemon",
+   "summary": "registry method peers.credentialRequests.get (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "DELETE",
+   "path": "/peers/requests/{request_id}?request_protocol=credential_v1&expected_request_revision={expected_request_revision}",
+   "name": "peers.credentialRequests.cancel",
+   "classification": "DESTRUCTIVE",
+   "service": "daemon",
+   "summary": "registry method peers.credentialRequests.cancel (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/peers/inbox/{delivery_id}/accept?request_protocol=credential_v1&expected_request_revision={expected_request_revision}",
+   "name": "peers.credentialRequests.accept",
+   "classification": "NOISE",
+   "service": "daemon",
+   "summary": "registry method peers.credentialRequests.accept (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/peers/inbox/{delivery_id}/decline?request_protocol=credential_v1&expected_request_revision={expected_request_revision}",
+   "name": "peers.credentialRequests.decline",
+   "classification": "NOISE",
+   "service": "daemon",
+   "summary": "registry method peers.credentialRequests.decline (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/peers/status",
+   "name": "peers.status",
+   "classification": "NOISE",
+   "service": "daemon",
+   "summary": "registry method peers.status (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/peers",
+   "name": "peers.list",
+   "classification": "NOISE",
+   "service": "daemon",
+   "summary": "registry method peers.list (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/peers/invites",
+   "name": "peers.invites.list",
+   "classification": "NOISE",
+   "service": "daemon",
+   "summary": "registry method peers.invites.list (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "DELETE",
+   "path": "/peers/{muse_id}?relationship_generation_id={relationship_generation_id}&relationship_revision={relationship_revision}&relationship_started_at_ms={relationship_started_at_ms}&request_expires_at_ms={request_expires_at_ms}",
+   "name": "peers.disconnect",
+   "classification": "DESTRUCTIVE",
+   "service": "daemon",
+   "summary": "registry method peers.disconnect (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "PATCH",
+   "path": "/peers/{muse_id}",
+   "name": "peers.update",
+   "classification": "NOISE",
+   "service": "daemon",
+   "summary": "registry method peers.update (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/peers/{muse_id}/reset_conversation",
+   "name": "peers.reset_conversation",
+   "classification": "DESTRUCTIVE",
+   "service": "daemon",
+   "summary": "registry method peers.reset_conversation (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/peers/requests",
+   "name": "peers.requests.list",
+   "classification": "NOISE",
+   "service": "daemon",
+   "summary": "registry method peers.requests.list (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/peers/invites",
+   "name": "peers.invites.create",
+   "classification": "NOISE",
+   "service": "daemon",
+   "summary": "registry method peers.invites.create (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/peers/suggestions",
+   "name": "peers.suggestions",
+   "classification": "NOISE",
+   "service": "daemon",
+   "summary": "registry method peers.suggestions (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/peers/suggestions/search",
+   "name": "peers.suggestions.search",
+   "classification": "NOISE",
+   "service": "daemon",
+   "summary": "registry method peers.suggestions.search (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/peers/invites/{invite_id}/link?short_link=true",
+   "name": "peers.invites.link",
+   "classification": "NOISE",
+   "service": "daemon",
+   "summary": "registry method peers.invites.link (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/peers/invites/accept",
+   "name": "peers.invites.accept",
+   "classification": "NOISE",
+   "service": "daemon",
+   "summary": "registry method peers.invites.accept (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/peers/invites/open",
+   "name": "peers.invites.open",
+   "classification": "NOISE",
+   "service": "daemon",
+   "summary": "registry method peers.invites.open (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/peers/invites/decline",
+   "name": "peers.invites.decline",
+   "classification": "NOISE",
+   "service": "daemon",
+   "summary": "registry method peers.invites.decline (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/peers/invites/opened",
+   "name": "peers.invites.opened",
+   "classification": "NOISE",
+   "service": "daemon",
+   "summary": "registry method peers.invites.opened (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/peers/inbox/deliver",
+   "name": "peers.inbox.deliver",
+   "classification": "NOISE",
+   "service": "daemon",
+   "summary": "registry method peers.inbox.deliver (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/peers/inbox",
+   "name": "peers.inbox.list",
+   "classification": "NOISE",
+   "service": "daemon",
+   "summary": "registry method peers.inbox.list (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/peers/inbox/decline",
+   "name": "peers.inbox.decline",
+   "classification": "NOISE",
+   "service": "daemon",
+   "summary": "registry method peers.inbox.decline (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/peers/inbox/{delivery_id}/accept",
+   "name": "peers.inbox.acceptById",
+   "classification": "NOISE",
+   "service": "daemon",
+   "summary": "registry method peers.inbox.acceptById (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/peers/invites/{invite_id}/delivery",
+   "name": "peers.invites.delivery",
+   "classification": "NOISE",
+   "service": "daemon",
+   "summary": "registry method peers.invites.delivery (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/peers/activity",
+   "name": "peers.activity.list",
+   "classification": "NOISE",
+   "service": "daemon",
+   "summary": "registry method peers.activity.list (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/peers/activity/{activity_id}/dismiss",
+   "name": "peers.activity.dismiss",
+   "classification": "NOISE",
+   "service": "daemon",
+   "summary": "registry method peers.activity.dismiss (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/peers/activity/{activity_id}/ignore",
+   "name": "peers.activity.ignore",
+   "classification": "NOISE",
+   "service": "daemon",
+   "summary": "registry method peers.activity.ignore (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/peers/{muse_id}/rules",
+   "name": "peers.rules.list",
+   "classification": "NOISE",
+   "service": "daemon",
+   "summary": "registry method peers.rules.list (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/peers/connections/{connection_id}",
+   "name": "peers.connections.get",
+   "classification": "NOISE",
+   "service": "daemon",
+   "summary": "registry method peers.connections.get (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/peers/connections",
+   "name": "peers.connections.list",
+   "classification": "NOISE",
+   "service": "daemon",
+   "summary": "registry method peers.connections.list (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/peers/connections/{connection_id}/related",
+   "name": "peers.connections.related",
+   "classification": "NOISE",
+   "service": "daemon",
+   "summary": "registry method peers.connections.related (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/peers/connections/{connection_id}/resources",
+   "name": "peers.connections.resources",
+   "classification": "NOISE",
+   "service": "daemon",
+   "summary": "registry method peers.connections.resources (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/peers/connections/{connection_id}/disconnect",
+   "name": "peers.connections.disconnect",
+   "classification": "DESTRUCTIVE",
+   "service": "daemon",
+   "summary": "registry method peers.connections.disconnect (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/peers/connections/{connection_id}/share",
+   "name": "peers.connections.share",
+   "classification": "NOISE",
+   "service": "daemon",
+   "summary": "registry method peers.connections.share (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/peers/shared/{share_id}/target",
+   "name": "peers.shared.target",
+   "classification": "NOISE",
+   "service": "daemon",
+   "summary": "registry method peers.shared.target (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/peers/connections/{connection_id}/connect",
+   "name": "peers.connections.connect",
+   "classification": "NOISE",
+   "service": "daemon",
+   "summary": "registry method peers.connections.connect (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "DELETE",
+   "path": "/peers/{muse_id}/rules/{rule_id}",
+   "name": "peers.rules.delete",
+   "classification": "DESTRUCTIVE",
+   "service": "daemon",
+   "summary": "registry method peers.rules.delete (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "DELETE",
+   "path": "/peers/invites/{invite_id}",
+   "name": "peers.invites.revoke",
+   "classification": "DESTRUCTIVE",
+   "service": "daemon",
+   "summary": "registry method peers.invites.revoke (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/peers/requests/{relationship_generation_id}/sas",
+   "name": "peers.requests.sas",
+   "classification": "NOISE",
+   "service": "daemon",
+   "summary": "registry method peers.requests.sas (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/peers/requests/{relationship_generation_id}/sas/confirm",
+   "name": "peers.requests.sas.confirm",
+   "classification": "NOISE",
+   "service": "daemon",
+   "summary": "registry method peers.requests.sas.confirm (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/peers/requests/{relationship_generation_id}/confirm",
+   "name": "peers.requests.confirm",
+   "classification": "NOISE",
+   "service": "daemon",
+   "summary": "registry method peers.requests.confirm (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/fs/write",
+   "name": "peers.discretion.write",
+   "classification": "NOISE",
+   "service": null,
+   "summary": "registry method peers.discretion.write (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/peers/{muse_id}/photo/{sha256}",
+   "name": "peers.photo",
+   "classification": "NOISE",
+   "service": "daemon",
+   "summary": "registry method peers.photo (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/peers/{connection_id}/photo/{sha256}",
+   "name": "peers.groupPicture",
+   "classification": "NOISE",
+   "service": "daemon",
+   "summary": "registry method peers.groupPicture (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/peers/{muse_id}/avatar/{sha256}",
+   "name": "peers.avatar",
+   "classification": "NOISE",
+   "service": "daemon",
+   "summary": "registry method peers.avatar (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/peers/{muse_id}/pair-clip/{sha256}",
+   "name": "peers.pairClip",
+   "classification": "NOISE",
+   "service": "daemon",
+   "summary": "registry method peers.pairClip (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/peer-spaces/share",
+   "name": "peerSpaces.share",
+   "classification": "NOISE",
+   "service": "daemon",
+   "summary": "registry method peerSpaces.share (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/peer-spaces/unshare",
+   "name": "peerSpaces.unshare",
+   "classification": "NOISE",
+   "service": "daemon",
+   "summary": "registry method peerSpaces.unshare (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/peer-goals/unshare",
+   "name": "peerGoals.unshare",
+   "classification": "NOISE",
+   "service": "daemon",
+   "summary": "registry method peerGoals.unshare (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/peer-spaces/shares/{slug}",
+   "name": "peerSpaces.shares.list",
+   "classification": "NOISE",
+   "service": "daemon",
+   "summary": "registry method peerSpaces.shares.list (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/peer-spaces/shared-with-me",
+   "name": "peerSpaces.sharedWithMe.list",
+   "classification": "NOISE",
+   "service": "daemon",
+   "summary": "registry method peerSpaces.sharedWithMe.list (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/peer-spaces/invited/{host_muse}/{space_id}",
+   "name": "peerSpaces.invited.get",
+   "classification": "NOISE",
+   "service": "daemon",
+   "summary": "registry method peerSpaces.invited.get (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/peer-spaces/by-id/{host_muse}/{space_id}/_access_request",
+   "name": "peerSpaces.accessRequest",
+   "classification": "NOISE",
+   "service": "daemon",
+   "summary": "registry method peerSpaces.accessRequest (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/peer-spaces/collaborators/{slug}",
+   "name": "peerSpaces.collaborators.get",
+   "classification": "NOISE",
+   "service": "daemon",
+   "summary": "registry method peerSpaces.collaborators.get (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "PUT",
+   "path": "/peer-spaces/collaborators/{slug}",
+   "name": "peerSpaces.collaborators.set",
+   "classification": "NOISE",
+   "service": "daemon",
+   "summary": "registry method peerSpaces.collaborators.set (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/peer-spaces/by-id/{host_muse}/{space_id}/_members",
+   "name": "peerSpaces.members",
+   "classification": "NOISE",
+   "service": "daemon",
+   "summary": "registry method peerSpaces.members (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/peer-spaces/{host_muse}/{slug}/",
+   "name": "peerSpaces.document",
+   "classification": "NOISE",
+   "service": "daemon",
+   "summary": "registry method peerSpaces.document (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/peer-spaces/{host_muse}/{slug}/{*subpath}",
+   "name": "peerSpaces.asset",
+   "classification": "NOISE",
+   "service": "daemon",
+   "summary": "registry method peerSpaces.asset (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/peer-spaces/by-id/{host_muse}/{space_id}/{*subpath}",
+   "name": "peerSpaces.get",
+   "classification": "NOISE",
+   "service": "daemon",
+   "summary": "registry method peerSpaces.get (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/peer-spaces/by-id/{host_muse}/{space_id}/export.html",
+   "name": "peerSpaces.export_html",
+   "classification": "NOISE",
+   "service": "daemon",
+   "summary": "registry method peerSpaces.export_html (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "POST",
+   "path": "/peer-spaces/by-id/{host_muse}/{space_id}/{*subpath}",
+   "name": "peerSpaces.post",
+   "classification": "NOISE",
+   "service": "daemon",
+   "summary": "registry method peerSpaces.post (noiseOnly)",
+   "source": "authenticated bundle registry 2026-12-25"
+  },
+  {
+   "method": "GET",
+   "path": "/",
+   "classification": "GREEN-guest",
+   "summary": "Landing/login or app shell",
+   "source": "probe"
+  },
+  {
+   "method": "GET",
+   "path": "/api/consent/status",
+   "classification": "GREEN-guest",
+   "summary": "Consent status, sets datr",
+   "source": "probe"
+  },
+  {
+   "method": "GET",
+   "path": "/api/session",
+   "classification": "AUTH",
+   "summary": "Session gate -> vm endpoint_url",
+   "source": "live 200 auth / 401 guest"
+  },
+  {
+   "method": "POST",
+   "path": "/api/hatch/token",
+   "classification": "AUTH",
+   "summary": "Gateway auth_token+notary_token (browser headers required)",
+   "source": "live 200"
+  },
+  {
+   "method": "POST",
+   "path": "/api/hatch/noise-notary-token",
+   "classification": "AUTH",
+   "summary": "Noise notary token",
+   "source": "live 200"
+  },
+  {
+   "method": "POST",
+   "path": "/api/hatch/vm/wake",
+   "classification": "AUTH",
+   "summary": "Wake VM {vm_id,retry_count}",
+   "source": "live 200 wake_requested"
+  },
+  {
+   "method": "GET",
+   "path": "/api/client-version",
+   "classification": "AUTH",
+   "summary": "deploymentId/gitHash",
+   "source": "live 200"
+  },
+  {
+   "method": "POST",
+   "path": "/api/logout",
+   "classification": "DESTRUCTIVE",
+   "summary": "Log out (kills imported session)",
+   "source": "bundle"
+  }
+ ]
+}
